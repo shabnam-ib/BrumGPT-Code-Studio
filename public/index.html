@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>BrumGPT · Code Studio</title>
+    <meta name="theme-color" content="#fffaff" />
+    <meta
+      name="description"
+      content="A personal AI coding studio for girls who code. Debug a loop, learn a concept or build your next project."
+    />
+    <link rel="icon" href="assets/robot.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/companions.webp" as="image" />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="app.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div class="rw-shell" id="shell">
+      <header class="rw-bar">
+        <div class="rw-bound rw-top">
+          <button class="rw-brand" data-action="home" aria-label="BrumGPT">
+            <img class="rw-logo" src="assets/robot.svg" alt="" />
+            <span class="cs-name"
+              ><span>Brum<b>GPT</b></span
+              ><small data-i="tagline">For girls who code</small></span
+            >
+          </button>
+          <nav class="rw-nav" aria-label="BrumGPT">
+            <button data-action="home" class="rw-current" aria-current="page" data-i="studio"
+              >Studio</button
+            >
+            <button data-action="practice" data-i="practice">Practice</button>
+            <button data-action="history" data-i="search">History</button>
+          </nav>
+          <div class="rw-actions">
+            <button class="rw-lang" data-action="language"></button>
+            <button class="rw-iconbtn rw-theme" data-action="theme"></button>
+            <button class="rw-account" data-action="profile"><span class="rw-avatar">B</span></button>
+            <button class="rw-iconbtn rw-hamburger" data-action="menu"></button>
+          </div>
+        </div>
+      </header>
+      <main class="rw-main">
+        <div class="rw-art"
+          ><img
+            fetchpriority="high"
+            width="1536"
+            height="1024"
+            src="assets/companions.webp"
+            alt="A coder in a pink hoodie with her robot assistant at a laptop."
+        /></div>
+        <div class="rw-bound rw-inner">
+          <div class="rw-desk">
+            <div class="rw-intro" id="intro">
+              <div class="rw-salute"></div>
+              <h1><span data-i="headline1">What shall we</span><em data-i="headline2">code today?</em></h1>
+            </div>
+            <div class="rw-intro rw-in-session" id="session" hidden>
+              <button class="rw-back" data-action="home"></button>
+              <div class="rw-cap"></div>
+              <h1></h1>
+            </div>
+            <section class="rw-compose-box">
+              <div class="rw-alert" role="alert" hidden></div>
+              <div class="rw-compose">
+                <div role="group" class="cs-modes"></div>
+                <label for="editor" class="rw-sr" data-i="draft">Your next question</label>
+                <textarea
+                  rows="2"
+                  class="brum-prompt"
+                  id="editor"
+                  placeholder="Ask a coding question or paste your code…"
+                  maxlength="20000"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  autocorrect="off"
+                  spellcheck="false"
+                ></textarea>
+                <small class="rw-count" hidden></small>
+                <div class="rw-controls">
+                  <button class="rw-models cs-examples" data-action="examples"></button>
+                  <button class="rw-iconbtn rw-insert" data-action="connect"></button>
+                  <button class="rw-primary rw-send" data-action="send"></button>
+                </div>
+              </div>
+              <p class="cs-help" hidden></p>
+              <button class="rw-new" data-action="home" hidden></button>
+            </section>
+          </div>
+          <section class="rw-log" hidden>
+            <div class="rw-loghead">
+              <div class="rw-logtitle"
+                ><img class="rw-logo" src="assets/robot.svg" alt="" /><span>BrumGPT</span></div
+              >
+              <strong class="rw-mobile-title"></strong>
+              <button class="rw-mobile-new" data-action="home"></button>
+              <button class="rw-iconbtn rw-logsearch" data-action="history"></button>
+            </div>
+            <div
+              class="rw-thread"
+              tabindex="0"
+              role="log"
+              aria-live="polite"
+              aria-relevant="additions"
+            ></div>
+          </section>
+        </div>
+      </main>
+      <section class="rw-lower">
+        <div class="rw-bound">
+          <div class="rw-sectionhead"><h2></h2><button class="rw-all"></button></div>
+          <div class="rw-recents"></div>
+        </div>
+      </section>
+      <footer class="rw-footer"
+        ><div class="rw-bound">
+          <button data-action="connect" class="ai-status"></button>
+          <button data-i="privacy" data-action="privacy">Privacy policy</button>
+        </div></footer
+      >
+      <dialog class="rw-sheet" aria-labelledby="sheet-label">
+        <div class="rw-sheet-head"
+          ><h2 id="sheet-label"></h2><button data-action="close" class="rw-iconbtn"></button
+        ></div>
+        <div id="panel"></div>
+      </dialog>
+      <div id="toast" role="status" hidden></div>
+    </div>
+    <noscript>Turn on JavaScript to use your coding studio.</noscript>
+  </body>
+</html>

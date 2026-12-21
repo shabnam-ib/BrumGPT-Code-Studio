@@ -1,0 +1,2264 @@
+/* Rosewood chat. Keep the shell and typography local to the home route. */
+@font-face {
+  font-family: Rockrose;
+  src: url('./assets/DMSans_400Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Rockrose;
+  src: url('./assets/DMSans_700Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+.rw-shell {
+  --ink: #361c2c;
+  --wine: #591f3d;
+  --accent: #a23e61;
+  --sub: #705961;
+  --soft: #79626c;
+  --line: #eadce0;
+  --light: #fffcfa;
+  --canvas: #fff9f7;
+  --paper: #fffefd;
+  --input: #ffffffed;
+  --hover: #f8e9ed;
+  --tint: #f7e2e8;
+  --border: #e4ccd4;
+  --serif: Rockrose, system-ui, sans-serif;
+  --page: min(85%, 76rem);
+  --card-shadow: 0 8px 29px #7321460a, 0 2px 6px #64173306;
+  --shadow: 0 18px 50px -16px #823d5233, 0 2px 6px #53112405;
+  --primary: #682340;
+  --on-primary: #fff;
+  --hero: linear-gradient(110deg, #fffaf8 4%, #fff8f5 50%, #fcf0ee 100%);
+  font:
+    400 1rem/1.5 Rockrose,
+    'DM Sans',
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--light);
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100dvh;
+  text-align: left;
+}
+.rw-shell,
+.rw-shell * {
+  box-sizing: border-box;
+}
+.rw-shell.rw-night {
+  color-scheme: dark;
+  --ink: #fbeced;
+  --wine: #f5bccd;
+  --accent: #f699b3;
+  --sub: #dec4cc;
+  --soft: #c7abb5;
+  --line: #573947;
+  --light: #22151f;
+  --canvas: #2c1926;
+  --paper: #321e2d;
+  --input: #372131;
+  --hover: #4c2b3f;
+  --tint: #512f42;
+  --border: #6b4055;
+  --card-shadow: 0 6px 24px #2105141c;
+  --shadow: 0 15px 55px #15051429;
+  --primary: #ecabc2;
+  --on-primary: #361326;
+  --hero: linear-gradient(113deg, #241521 10%, #311a28 60%, #412332);
+}
+.rw-shell h1,
+.rw-shell h2,
+.rw-shell p,
+.rw-shell ul,
+.rw-shell pre,
+.rw-shell article {
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  margin: 0;
+}
+.rw-shell b,
+.rw-shell strong {
+  font-weight: 700;
+}
+.rw-shell a,
+.rw-shell button,
+.rw-shell input,
+.rw-shell textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  text-decoration: none;
+}
+.rw-shell input,
+.rw-shell textarea {
+  border: 0;
+  outline: 0;
+}
+.rw-shell button,
+.rw-shell a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  transition:
+    transform 0.2s,
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.rw-shell a:hover,
+.rw-shell button:enabled:hover {
+  color: var(--accent);
+}
+.rw-shell button:disabled {
+  cursor: default;
+}
+.rw-shell button:focus-visible,
+.rw-shell a:focus-visible,
+.rw-shell .rw-thread:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.rw-shell ::selection {
+  background: #ffcbdf;
+  color: #351623;
+}
+.rw-shell .rw-sr,
+.rw-shell .rw-defs {
+  height: 1px;
+  width: 1px;
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.rw-shell .rw-bound {
+  width: var(--page);
+  margin: auto;
+}
+.rw-shell .rw-ic {
+  display: block;
+  flex: none;
+  height: 1.25rem;
+  width: 1.25rem;
+  stroke: currentColor;
+  stroke-width: 1.68;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.rw-shell .rw-ic-chev {
+  width: 0.88rem;
+  height: 0.88rem;
+  stroke-width: 1.85;
+}
+.rw-shell .rw-iconbtn {
+  height: 2.56rem;
+  width: 2.56rem;
+  color: var(--wine);
+  border-radius: 50%;
+  flex: none;
+}
+.rw-shell .rw-iconbtn:hover {
+  background: var(--hover);
+}
+.rw-shell .rw-bar {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  background: var(--light);
+  z-index: 2;
+}
+.rw-shell .rw-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: clamp(4.4rem, 9vh, 5.5rem);
+  width: min(90%, 82rem);
+}
+.rw-shell .rw-logo {
+  width: 2.61rem;
+  height: 2.61rem;
+  flex: none;
+}
+.rw-shell .rw-brand {
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--wine);
+}
+.rw-shell .rw-brand span,
+.rw-shell .rw-logtitle span {
+  font: 400 1.8rem/1.25 var(--serif);
+  font-kerning: normal;
+  letter-spacing: -0.052em;
+  -webkit-text-stroke: 0.026em currentColor;
+}
+.rw-shell .rw-nav,
+.rw-shell .rw-actions {
+  display: flex;
+  align-items: center;
+}
+.rw-shell .rw-nav {
+  height: 100%;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: clamp(1.35rem, 3.14vw, 3.25rem);
+  white-space: nowrap;
+  font-size: 0.97rem;
+  color: var(--sub);
+}
+.rw-shell .rw-nav button {
+  height: 100%;
+  position: relative;
+}
+.rw-shell .rw-nav .rw-current {
+  color: var(--wine);
+  font-weight: 700;
+}
+.rw-shell .rw-nav .rw-current::after {
+  position: absolute;
+  bottom: -1px;
+  content: '';
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+}
+.rw-shell .rw-actions {
+  gap: 0.72rem;
+}
+.rw-shell .rw-lang {
+  color: var(--sub);
+  font-size: 0.9rem;
+  gap: 0.42rem;
+}
+.rw-shell .rw-lang .rw-ic-globe {
+  height: 1.1rem;
+  width: 1.1rem;
+}
+.rw-shell .rw-theme {
+  position: relative;
+  color: var(--ink);
+}
+.rw-shell .rw-account {
+  border-left: 1px solid var(--line);
+  padding-left: 1.28rem;
+  margin-left: 0.15rem;
+  min-height: 1.6rem;
+}
+.rw-shell .rw-avatar {
+  display: grid;
+  place-items: center;
+  width: 2.42rem;
+  height: 2.42rem;
+  border: 1px solid var(--border);
+  background: var(--tint);
+  border-radius: 100%;
+  font: 400 1.22rem/1 var(--serif);
+  letter-spacing: -0.025em;
+  color: var(--wine);
+}
+.rw-shell .rw-account:hover .rw-avatar {
+  box-shadow: 0 0 0 3px var(--line);
+}
+.rw-shell .rw-signin {
+  padding: 0.55rem 1rem;
+  font-size: 0.94rem;
+  color: var(--wine);
+  font-weight: bold;
+  border: 1px solid var(--border);
+  border-radius: 9rem;
+}
+.rw-shell .rw-hamburger,
+.rw-shell .rw-tools-toggle,
+.rw-shell .rw-ask-mini {
+  display: none;
+}
+.rw-shell .rw-tool-dismiss {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(32, 8, 22, 0.3019607843);
+  z-index: 51;
+}
+.rw-shell .rw-main {
+  position: relative;
+  flex: 1;
+  display: flex;
+  background: var(--hero);
+  isolation: isolate;
+  overflow: hidden;
+}
+.rw-shell .rw-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+}
+.rw-shell .rw-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 50%;
+  display: block;
+}
+.rw-shell .rw-inner {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.rw-shell .rw-desk {
+  width: 52%;
+  min-width: 0;
+  position: relative;
+  padding: clamp(3rem, 6.9vh, 5.2rem) 0 clamp(3rem, 7.4vh, 5.9rem);
+}
+.rw-shell .rw-salute {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: clamp(1rem, 1.28vw, 1.17rem);
+  line-height: 1.38;
+  margin-bottom: 1.28rem;
+  color: var(--wine);
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+.rw-shell .rw-salute .rw-ic {
+  height: 1.56rem;
+  width: 1.56rem;
+  color: var(--accent);
+  stroke-width: 1.55;
+}
+.rw-shell .rw-intro h1 {
+  font: 400 clamp(3rem, 5.72vw, 5.55rem) / 1.065 var(--serif);
+  letter-spacing: -0.049em;
+  color: var(--ink);
+  margin: 0 0 clamp(2.1rem, 4.4vh, 3.35rem) -0.04em;
+}
+.rw-shell .rw-intro h1 span,
+.rw-shell .rw-intro h1 em {
+  display: block;
+}
+.rw-shell .rw-intro h1 em {
+  font-weight: 400;
+  line-height: 1.13;
+  font-style: italic;
+  color: var(--accent);
+  letter-spacing: -0.053em;
+}
+.rw-shell .rw-compose-box {
+  position: relative;
+  width: 100%;
+}
+.rw-shell .rw-compose {
+  background: var(--input);
+  border: 1px solid var(--border);
+  padding: 1.22rem 1.15rem 1.03rem 1.3rem;
+  border-radius: 1.33rem;
+  box-shadow: var(--shadow);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.rw-shell .rw-compose:focus-within {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 3px var(--tint),
+    var(--shadow);
+}
+.rw-shell .rw-compose .brum-prompt {
+  display: block;
+  width: 100%;
+  resize: none;
+  line-height: 1.54;
+  font:
+    400 1.06rem/1.5 Rockrose,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  padding: 0 0.16rem;
+  margin: 0;
+  min-height: clamp(3.2rem, 7.7vh, 4.8rem);
+  max-height: 24vh;
+  field-sizing: content;
+  border-radius: 0;
+}
+.rw-shell .rw-compose .brum-prompt::placeholder {
+  opacity: 1;
+  color: var(--soft);
+}
+.rw-shell .rw-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.78rem;
+  margin-top: 0.45rem;
+}
+.rw-shell .rw-models {
+  min-height: 2.6rem;
+  padding: 0.36rem 0.22rem;
+  gap: 0.48rem;
+  color: var(--sub);
+  font-size: 0.915rem;
+}
+.rw-shell .rw-models .rw-ic-layers {
+  color: var(--accent);
+  width: 1.19rem;
+  height: 1.19rem;
+}
+.rw-shell .rw-insert {
+  position: relative;
+  color: var(--sub);
+  border-radius: 0.5rem;
+}
+.rw-shell .rw-insert::before {
+  content: '';
+  position: absolute;
+  left: -0.38rem;
+  height: 1.14rem;
+  width: 1px;
+  background: var(--line);
+}
+.rw-shell .rw-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: 0.8rem 1.28rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  min-height: 2.85rem;
+  border-radius: 3.5rem;
+  gap: 0.78rem;
+  white-space: nowrap;
+}
+.rw-shell .rw-primary:enabled:hover,
+.rw-shell a.rw-primary:hover {
+  color: var(--on-primary);
+  transform: translateY(-1.5px);
+  box-shadow: 0 5px 13px rgba(112, 31, 61, 0.1568627451);
+  filter: brightness(1.1);
+}
+.rw-shell .rw-primary:active {
+  transform: none;
+}
+.rw-shell .rw-send {
+  margin-left: auto;
+}
+.rw-shell .rw-send:disabled {
+  opacity: 0.82;
+}
+.rw-shell .rw-send .rw-ic {
+  width: 1.1rem;
+  height: 1.1rem;
+  stroke-width: 2;
+}
+.rw-shell .rw-count {
+  font-size: 0.8rem;
+  color: var(--sub);
+  display: block;
+  text-align: right;
+}
+.rw-shell .rw-sectionhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.28rem;
+}
+.rw-shell .rw-sectionhead h2 {
+  font: 400 1.68rem/1.26 var(--serif);
+  letter-spacing: -0.036em;
+}
+.rw-shell .rw-lower {
+  background: var(--light);
+  border-top: 1px solid var(--line);
+  padding: clamp(1.7rem, 3.6vh, 3rem) 0 clamp(1.6rem, 4vh, 3rem);
+}
+.rw-shell .rw-all,
+.rw-shell .rw-back,
+.rw-shell .rw-new {
+  color: var(--wine);
+  font-size: 0.91rem;
+  min-height: 2rem;
+}
+.rw-shell .rw-all .rw-ic,
+.rw-shell .rw-back .rw-ic {
+  width: 1.13rem;
+  height: 1.13rem;
+  transition: transform 0.23s;
+}
+.rw-shell .rw-all:hover .rw-ic {
+  transform: translateX(3px);
+}
+.rw-shell .rw-recents {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+.rw-shell .rw-tile {
+  border: 1px solid var(--line);
+  border-radius: 1.03rem;
+  background: var(--paper);
+  box-shadow: var(--card-shadow);
+  padding: 1.17rem 1.22rem;
+  justify-content: flex-start;
+  gap: 1rem;
+  min-height: 5.9rem;
+  min-width: 0;
+}
+.rw-shell .rw-tile:enabled:hover {
+  border-color: var(--border);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.rw-shell .rw-tile-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 0.82rem;
+  background: var(--tint);
+  color: var(--accent);
+}
+.rw-shell .rw-tile-icon .rw-ic {
+  width: 1.35rem;
+  height: 1.35rem;
+  stroke-width: 1.6;
+}
+.rw-shell .rw-tile:nth-child(2) .rw-tile-icon {
+  background: #f4ede2;
+  color: #89652e;
+}
+.rw-shell .rw-tile:nth-child(3) .rw-tile-icon {
+  background: #efe9f4;
+  color: #795284;
+}
+.rw-shell.rw-night .rw-tile:nth-child(2) .rw-tile-icon {
+  background: #583931;
+  color: #f4d1ab;
+}
+.rw-shell.rw-night .rw-tile:nth-child(3) .rw-tile-icon {
+  background: #503759;
+  color: #ebcaf2;
+}
+.rw-shell .rw-summary {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+}
+.rw-shell .rw-summary > span,
+.rw-shell .rw-summary strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rw-shell .rw-summary strong {
+  letter-spacing: -0.022em;
+  font-size: 1rem;
+}
+.rw-shell .rw-summary > span {
+  color: var(--soft);
+  font-size: 0.845rem;
+}
+.rw-shell .rw-tile > .rw-ic-up {
+  margin-left: auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--soft);
+}
+.rw-shell .rw-footer {
+  background: var(--light);
+  color: var(--soft);
+  font-size: 0.8rem;
+}
+.rw-shell .rw-footer .rw-bound {
+  border-top: 1px solid var(--line);
+  padding: 1.08rem 0 max(1.16rem, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.1rem;
+}
+.rw-shell .rw-footer button {
+  flex: none;
+}
+.rw-shell .rw-footer button:hover {
+  text-decoration: underline;
+}
+.rw-shell .rw-alert,
+.rw-shell .rw-status {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 0.93rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.94rem;
+  color: var(--wine);
+  background: var(--tint);
+  border-radius: 0.7rem;
+}
+.rw-shell .rw-alert button {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* A working page keeps the editor and the reading pane side by side. */
+.rw-shell.rw-active {
+  height: 100vh;
+  height: 100dvh;
+}
+.rw-shell.rw-active .rw-main {
+  min-height: 0;
+}
+.rw-shell.rw-active .rw-art {
+  display: none;
+}
+.rw-shell.rw-active .rw-inner {
+  height: 100%;
+  width: min(89%, 81rem);
+  padding: clamp(1.4rem, 4.2vh, 3.6rem) 0;
+  gap: 5.5%;
+  align-items: center;
+}
+.rw-shell.rw-active .rw-desk {
+  max-height: 100%;
+  padding: 0.4rem 1.35rem;
+  margin: 0 -0.95rem;
+  width: calc(37% + 1.9rem);
+  flex: none;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.rw-shell.rw-active .rw-back {
+  display: flex;
+  justify-content: flex-start;
+  gap: 0.7rem;
+  margin: 0 0 clamp(1.9rem, 5.4vh, 4.6rem);
+  color: var(--sub);
+}
+.rw-shell.rw-active .rw-back:hover .rw-ic {
+  transform: translateX(-3px);
+}
+.rw-shell.rw-active .rw-cap {
+  font-size: 0.75rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: bold;
+  margin-bottom: 0.7rem;
+}
+.rw-shell.rw-active .rw-intro h1 {
+  font: 400 clamp(1.75rem, 3.1vw, 3.25rem) / 1.18 var(--serif);
+  overflow-wrap: anywhere;
+  letter-spacing: -0.036em;
+  margin-bottom: clamp(1.75rem, 3.8vh, 3rem);
+  padding-bottom: 0.14em;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rw-shell.rw-active .rw-new {
+  margin-top: 1.25rem;
+  gap: 0.5rem;
+}
+.rw-shell.rw-active .rw-log {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 1.54rem;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  --inset: clamp(1.3rem, 3.3vw, 3.6rem);
+}
+.rw-shell.rw-active .rw-loghead {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.23rem var(--inset);
+  border-bottom: 1px solid var(--line);
+}
+.rw-shell.rw-active .rw-logtitle {
+  display: flex;
+  align-items: center;
+  gap: 0.46rem;
+  color: var(--wine);
+}
+.rw-shell.rw-active .rw-logtitle .rw-logo {
+  width: 2.02rem;
+  height: 2.02rem;
+}
+.rw-shell.rw-active .rw-logtitle span {
+  font-size: 1.45rem;
+}
+.rw-shell.rw-active .rw-mobile-new,
+.rw-shell.rw-active .rw-mobile-title {
+  display: none;
+}
+.rw-shell.rw-active .rw-thread {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1.4rem, 4.1vh, 3rem) var(--inset);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  overflow-wrap: anywhere;
+}
+.rw-shell.rw-active .rw-question {
+  font-size: 1.02rem;
+  line-height: 1.6;
+  background: var(--hover);
+  color: var(--wine);
+  padding: 1rem 1.3rem;
+  border-radius: 0.9rem;
+  white-space: pre-wrap;
+}
+.rw-shell.rw-active .rw-message {
+  font-size: 1.045rem;
+  line-height: 1.72;
+  margin-top: 1.38rem;
+}
+.rw-shell.rw-active .rw-message p {
+  white-space: pre-wrap;
+}
+.rw-shell.rw-active .rw-message + .rw-question {
+  margin-top: 2rem;
+  padding-top: 1rem;
+}
+.rw-shell.rw-active .rw-code {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--canvas);
+  margin: 1.25rem 0;
+}
+.rw-shell.rw-active .rw-code small {
+  display: block;
+  color: var(--sub);
+  padding: 0.62rem 1.12rem;
+  background: var(--hover);
+  font-size: 0.825rem;
+}
+.rw-shell.rw-active .rw-code small:empty {
+  display: none;
+}
+.rw-shell.rw-active .rw-code pre {
+  overflow: auto;
+  padding: 1.1rem 1.12rem;
+  white-space: pre;
+  font:
+    400 0.925rem/1.6 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+}
+.rw-shell.rw-active .rw-code code {
+  font: inherit;
+  color: inherit;
+}
+.rw-shell.rw-active .rw-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 1.5rem 0 0.4rem;
+  color: var(--soft);
+  font-size: 0.808rem;
+  line-height: 1.48;
+}
+.rw-shell.rw-active .rw-copy {
+  font-size: 0.86rem;
+  gap: 0.4rem;
+  color: var(--sub);
+  min-height: 2.1rem;
+}
+.rw-shell.rw-active .rw-copy .rw-ic {
+  width: 1.04rem;
+  height: 1.04rem;
+}
+.rw-shell.rw-active .rw-thinking {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+  color: var(--accent);
+  font-size: 0.97rem;
+}
+.rw-shell.rw-active .rw-thinking span {
+  margin-right: 0.45rem;
+}
+.rw-shell.rw-active .rw-thinking i {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: rw-plink 1.15s infinite alternate;
+}
+.rw-shell.rw-active .rw-thinking i:nth-last-child(2) {
+  animation-delay: 0.18s;
+}
+.rw-shell.rw-active .rw-thinking i:last-child {
+  animation-delay: 0.36s;
+}
+.rw-shell.rw-active .rw-footer .rw-bound {
+  border: 0;
+}
+
+@keyframes rw-plink {
+  0% {
+    opacity: 0.4;
+    transform: translateY(2px);
+  }
+  50%,
+  100% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+.rw-shell .rw-sheet {
+  margin: auto;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 1.48rem;
+  padding: clamp(1.15rem, 3vw, 2rem);
+  width: min(33rem, 92vw);
+  max-width: 94vw;
+  max-height: 85vh;
+  max-height: 85dvh;
+  overflow: auto;
+  box-shadow: 0 28px 120px -20px rgba(38, 11, 33, 0.3803921569);
+  overscroll-behavior: contain;
+}
+.rw-shell .rw-sheet::backdrop {
+  background: rgba(40, 16, 34, 0.2705882353);
+  backdrop-filter: blur(7px);
+}
+.rw-shell .rw-sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8em;
+  margin: 0 0 1.25rem;
+}
+.rw-shell .rw-sheet-head h2 {
+  font: 400 1.85rem/1.2 var(--serif);
+  letter-spacing: -0.03em;
+}
+.rw-shell .rw-sheet p {
+  overflow-wrap: anywhere;
+  color: var(--sub);
+}
+.rw-shell .rw-sheet-head .rw-iconbtn {
+  background: var(--canvas);
+  border: 1px solid var(--line);
+}
+.rw-shell .rw-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.82rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.82rem;
+  background: var(--canvas);
+  color: var(--sub);
+}
+.rw-shell .rw-filter:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--tint);
+}
+.rw-shell .rw-filter input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  color: var(--ink);
+}
+.rw-shell .rw-filter input::placeholder {
+  color: var(--soft);
+}
+.rw-shell .rw-muted {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--soft);
+  margin: 0.85rem 0;
+}
+.rw-shell .rw-found {
+  max-height: min(21rem, 42dvh);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.rw-shell .rw-navitem,
+.rw-shell .rw-suggestion {
+  padding: 0.84rem 0.83rem;
+  gap: 0.87rem;
+  width: 100%;
+  border-radius: 0.75rem;
+  justify-content: flex-start;
+  min-height: 3.15rem;
+  overflow-wrap: anywhere;
+}
+.rw-shell .rw-navitem:hover,
+.rw-shell .rw-suggestion:hover {
+  background: var(--hover);
+}
+.rw-shell .rw-found .rw-navitem:focus-visible {
+  outline-offset: -3px;
+}
+.rw-shell .rw-navitem .rw-ic,
+.rw-shell .rw-suggestion .rw-ic {
+  color: var(--accent);
+}
+.rw-shell .rw-row span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.rw-shell .rw-row small {
+  font-size: 0.8rem;
+  color: var(--soft);
+  margin-left: auto;
+}
+.rw-shell .rw-suggestions {
+  display: grid;
+  gap: 0.56rem;
+}
+.rw-shell .rw-suggestion {
+  gap: 1rem;
+  border: 1px solid var(--line);
+  padding: 1rem 1.1rem;
+}
+.rw-shell .rw-suggestion span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.17rem;
+  color: var(--sub);
+  font-size: 0.925rem;
+  line-height: 1.46;
+}
+.rw-shell .rw-suggestion strong {
+  font-size: 1rem;
+  color: var(--ink);
+}
+.rw-shell .rw-suggestion .rw-ic-up {
+  margin-left: auto;
+  width: 1.05rem;
+}
+.rw-shell .rw-model-list {
+  list-style: none;
+  margin-bottom: 1.25rem;
+}
+.rw-shell .rw-model-list li,
+.rw-shell .rw-identity {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 0.2rem;
+  overflow-wrap: anywhere;
+}
+.rw-shell .rw-model-list li > span {
+  margin-left: auto;
+  text-align: right;
+  color: var(--sub);
+  font-size: 0.88rem;
+}
+.rw-shell .rw-model-list .rw-ic {
+  color: var(--accent);
+}
+.rw-shell .rw-identity {
+  margin-bottom: 0.75rem;
+  padding: 0.15rem 0.7rem 1rem;
+}
+.rw-shell .rw-action {
+  margin: 1.25rem 0 0.4rem;
+  white-space: normal;
+}
+
+@media (max-width: 73rem) {
+  .rw-shell {
+    --page: 88%;
+  }
+  .rw-shell .rw-actions {
+    gap: 0.32rem;
+  }
+  .rw-shell .rw-account {
+    padding-left: 0.8rem;
+  }
+  .rw-shell .rw-nav {
+    gap: 1.32rem;
+  }
+  .rw-shell .rw-desk {
+    width: 54%;
+  }
+  .rw-shell .rw-recents {
+    gap: 0.85rem;
+  }
+  .rw-shell .rw-tile {
+    padding: 0.9rem;
+    gap: 0.77rem;
+  }
+  .rw-shell .rw-tile-icon {
+    height: 2.42rem;
+    width: 2.42rem;
+  }
+  .rw-shell .rw-art {
+    width: 46%;
+    right: 0;
+  }
+  .rw-shell .rw-lang .rw-ic-chev,
+  .rw-shell .rw-lang span {
+    display: none;
+  }
+  .rw-shell .rw-lang {
+    height: 2.55rem;
+    width: 2.2rem;
+    justify-content: center;
+  }
+  .rw-shell .rw-lang .rw-ic-globe {
+    width: 1.21rem;
+    height: 1.21rem;
+  }
+  .rw-shell.rw-active .rw-desk {
+    width: calc(40% + 1.9rem);
+  }
+  .rw-shell.rw-active .rw-inner {
+    width: 92%;
+    gap: 3.5%;
+  }
+  .rw-shell.rw-active .rw-compose {
+    padding: 1.1rem 0.94rem 0.88rem;
+  }
+  .rw-shell.rw-active .rw-controls {
+    gap: 0.52rem;
+  }
+}
+@media (max-width: 59rem) {
+  .rw-shell {
+    --page: 90%;
+  }
+  .rw-shell .rw-intro h1 {
+    font-size: clamp(2.77rem, 6vw, 3.55rem);
+  }
+  .rw-shell .rw-brand span {
+    font-size: 1.54rem;
+  }
+  .rw-shell .rw-logo {
+    height: 2.17rem;
+    width: 2.17rem;
+  }
+  .rw-shell .rw-nav {
+    gap: 1rem;
+    font-size: 0.925rem;
+  }
+  .rw-shell .rw-top {
+    width: 93%;
+    gap: 0.65rem;
+  }
+  .rw-shell .rw-tile > .rw-ic-up {
+    display: none;
+  }
+  .rw-shell .rw-summary strong {
+    font-size: 0.92rem;
+  }
+  .rw-shell .rw-summary > span {
+    font-size: 0.79rem;
+  }
+  .rw-shell .rw-compose {
+    padding: 1rem 1rem 0.93rem;
+  }
+  .rw-shell .rw-controls {
+    gap: 0.6rem;
+  }
+  .rw-shell .rw-primary {
+    padding: 0.65rem 1.1rem;
+  }
+  .rw-shell .rw-art {
+    right: -2%;
+    width: 51%;
+  }
+  .rw-shell.rw-active .rw-models .rw-ic-chev {
+    display: none;
+  }
+}
+@media (max-width: 51.25rem) {
+  .rw-shell .rw-hamburger {
+    display: flex;
+  }
+  .rw-shell .rw-lang,
+  .rw-shell .rw-nav {
+    display: none;
+  }
+  .rw-shell .rw-actions {
+    gap: 0.37rem;
+  }
+  .rw-shell .rw-account {
+    padding: 0;
+    margin: 0 0.13rem;
+    border: 0;
+  }
+  .rw-shell .rw-top {
+    width: var(--page);
+    min-height: 4.35rem;
+  }
+  .rw-shell .rw-intro h1 {
+    font-size: clamp(2.57rem, 6.25vw, 3.22rem);
+  }
+  .rw-shell .rw-recents {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+  .rw-shell .rw-tile {
+    padding: 0.87rem 1.1rem;
+    min-height: 4.7rem;
+    gap: 1rem;
+  }
+  .rw-shell .rw-summary strong {
+    font-size: 1rem;
+  }
+  .rw-shell .rw-summary > span {
+    font-size: 0.83rem;
+  }
+  .rw-shell .rw-tile > .rw-ic-up {
+    display: block;
+  }
+  .rw-shell .rw-desk {
+    width: 56%;
+  }
+  .rw-shell .rw-art {
+    width: 52%;
+    right: -4%;
+  }
+  .rw-shell .rw-ask-mini {
+    display: block;
+  }
+  .rw-shell .rw-ask {
+    display: none;
+  }
+  .rw-shell .rw-footer .rw-bound {
+    font-size: 0.78rem;
+  }
+  .rw-shell.rw-active .rw-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.92rem;
+    padding: 1rem 0;
+  }
+  .rw-shell.rw-active .rw-desk {
+    display: contents;
+  }
+  .rw-shell.rw-active .rw-log {
+    order: -1;
+    min-height: 7rem;
+    border-radius: 1.24rem;
+    --inset: 1.3rem;
+  }
+  .rw-shell.rw-active .rw-logtitle {
+    display: none;
+  }
+  .rw-shell.rw-active .rw-mobile-title {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--wine);
+    font-size: 0.95rem;
+  }
+  .rw-shell.rw-active .rw-loghead {
+    gap: 1.3rem;
+  }
+  .rw-shell.rw-active .rw-mobile-new {
+    display: flex;
+    flex: none;
+    gap: 0.4rem;
+    min-height: 2.35rem;
+    font-size: 0.9rem;
+    color: var(--wine);
+  }
+  .rw-shell.rw-active .rw-mobile-new .rw-ic {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  .rw-shell.rw-active .rw-loghead {
+    padding: 0.55rem var(--inset);
+  }
+  .rw-shell.rw-active .rw-in-session,
+  .rw-shell.rw-active .rw-new,
+  .rw-shell.rw-active .rw-logsearch {
+    display: none;
+  }
+  .rw-shell.rw-active .rw-compose-box {
+    flex: none;
+  }
+  .rw-shell.rw-active .rw-compose .brum-prompt {
+    min-height: 2rem;
+    max-height: 17dvh;
+  }
+  .rw-shell.rw-active .rw-compose {
+    padding: 0.85rem 1rem 0.7rem;
+  }
+  .rw-shell.rw-active .rw-message,
+  .rw-shell.rw-active .rw-question {
+    font-size: 1rem;
+  }
+  .rw-shell.rw-active .rw-meta {
+    margin-top: 1rem;
+  }
+  .rw-shell.rw-active .rw-footer .rw-bound {
+    padding: 0.5rem 0 max(0.65rem, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 42rem) {
+  .rw-shell {
+    --page: 90%;
+  }
+  .rw-shell .rw-top {
+    gap: 0.25rem;
+    min-height: 4.02rem;
+  }
+  .rw-shell .rw-actions {
+    gap: 0.26rem;
+  }
+  .rw-shell .rw-iconbtn {
+    width: 2.19rem;
+    height: 2.19rem;
+  }
+  .rw-shell .rw-account {
+    margin: 0 0.17rem;
+  }
+  .rw-shell .rw-avatar {
+    width: 2.12rem;
+    height: 2.12rem;
+    font-size: 1.12rem;
+  }
+  .rw-shell .rw-brand {
+    gap: 0.28rem;
+  }
+  .rw-shell .rw-brand span {
+    font-size: 1.4rem;
+  }
+  .rw-shell .rw-logo {
+    width: 2rem;
+    height: 2rem;
+  }
+  .rw-shell .rw-main {
+    flex: none;
+  }
+  .rw-shell .rw-art,
+  .rw-shell .rw-art img {
+    object-position: 52% 23%;
+  }
+  .rw-shell .rw-art {
+    width: 58%;
+    right: -10%;
+    height: clamp(15rem, 63vw, 23rem);
+    mask-image: linear-gradient(90deg, transparent, black 22%);
+    mask-composite: intersect;
+  }
+  .rw-shell .rw-art img {
+    mask-image: linear-gradient(180deg, black 75%, transparent 100%);
+  }
+  .rw-shell.rw-night .rw-art {
+    mask-image: linear-gradient(90deg, transparent, black 28%);
+  }
+  .rw-shell .rw-desk {
+    width: 100%;
+    padding: 0 0 1.8rem;
+  }
+  .rw-shell .rw-intro {
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: clamp(13.5rem, 56vw, 20.75rem);
+    padding: 1.1rem 0;
+  }
+  .rw-shell .rw-salute {
+    font-size: 0.86rem;
+    gap: 0.35rem;
+    line-height: 1.4;
+    margin-bottom: 0.9rem;
+  }
+  .rw-shell .rw-salute .rw-ic {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  .rw-shell .rw-intro h1 {
+    font-size: clamp(1.78rem, 8.1vw, 3rem);
+    line-height: 1.13;
+    letter-spacing: -0.056em;
+    margin: 0 0 0.23em;
+  }
+  .rw-shell .rw-intro h1 em {
+    line-height: 1.14;
+  }
+  .rw-shell .rw-compose {
+    padding: 1rem 0.9rem 0.8rem;
+    border-radius: 1.1rem;
+  }
+  .rw-shell .rw-compose .brum-prompt {
+    font-size: 1rem;
+    min-height: 3.25rem;
+  }
+  .rw-shell .rw-controls {
+    gap: 0.6rem;
+  }
+  .rw-shell .rw-models {
+    font-size: 0.87rem;
+    gap: 0.36rem;
+  }
+  .rw-shell .rw-primary {
+    min-height: 2.57rem;
+    padding: 0.6rem 1.08rem;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+  }
+  .rw-shell .rw-sectionhead h2 {
+    font-size: 1.42rem;
+  }
+  .rw-shell .rw-sectionhead {
+    gap: 0.5rem;
+    margin-bottom: 0.95rem;
+  }
+  .rw-shell .rw-all {
+    font-size: 0.85rem;
+    gap: 0.3rem;
+    white-space: nowrap;
+  }
+  .rw-shell .rw-lower {
+    flex: 1;
+    padding: 1.27rem 0 1.38rem;
+  }
+  .rw-shell .rw-tile {
+    padding: 0.86rem 0.94rem;
+    gap: 0.82rem;
+    border-radius: 0.92rem;
+  }
+  .rw-shell .rw-summary strong {
+    font-size: 0.965rem;
+  }
+  .rw-shell .rw-footer .rw-bound {
+    font-size: 0.73rem;
+    padding: 0.82rem 0 max(0.95rem, env(safe-area-inset-bottom));
+    gap: 1rem;
+  }
+  .rw-shell .rw-sheet-head h2 {
+    font-size: 1.6rem;
+  }
+  .rw-shell .rw-suggestion {
+    padding: 0.77rem;
+    gap: 0.76rem;
+  }
+  .rw-shell .rw-signin {
+    padding: 0.42rem 0.75rem;
+    font-size: 0.85rem;
+  }
+  .rw-shell.rw-active .rw-main {
+    flex: 1;
+  }
+  .rw-shell.rw-active .rw-inner {
+    gap: 0.7rem;
+    width: 93%;
+    padding: 0.75rem 0;
+  }
+  .rw-shell.rw-active .rw-log {
+    --inset: 1rem;
+  }
+  .rw-shell.rw-active .rw-loghead {
+    padding: 0.4rem var(--inset);
+  }
+  .rw-shell.rw-active .rw-thread {
+    padding: 1rem var(--inset);
+  }
+  .rw-shell.rw-active .rw-question {
+    padding: 0.85rem 1rem;
+  }
+  .rw-shell.rw-active .rw-message {
+    margin-top: 1rem;
+  }
+  .rw-shell.rw-active .rw-code pre {
+    padding: 0.9rem 0.75rem;
+    font-size: 0.823rem;
+  }
+  .rw-shell.rw-active .rw-code small {
+    padding: 0.52rem 0.75rem;
+  }
+  .rw-shell.rw-active .rw-footer {
+    display: none;
+  }
+}
+@media (max-width: 23.4rem) {
+  .rw-shell {
+    --page: 92%;
+  }
+  .rw-shell .rw-top {
+    width: 94%;
+  }
+  .rw-shell .rw-brand span {
+    font-size: 1.22rem;
+  }
+  .rw-shell .rw-logo {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+  .rw-shell .rw-actions {
+    gap: 0.05rem;
+  }
+  .rw-shell .rw-sectionhead h2 {
+    font-size: 1.26rem;
+  }
+  .rw-shell .rw-models .rw-ic-chev {
+    display: none;
+  }
+  .rw-shell .rw-signin {
+    padding: 0.4rem 0.52rem;
+  }
+  .rw-shell .rw-salute {
+    font-size: 0.77rem;
+  }
+  .rw-shell .rw-intro h1 {
+    font-size: 7.95vw;
+  }
+  .rw-shell .rw-art {
+    right: -12.2%;
+    width: 58%;
+  }
+  .rw-shell .rw-salute .rw-ic {
+    display: none;
+  }
+  .rw-shell .rw-summary strong {
+    font-size: 0.92rem;
+  }
+  .rw-shell .rw-code pre {
+    font-size: 0.8rem;
+  }
+  .rw-shell .rw-controls {
+    gap: 0.4rem;
+  }
+  .rw-shell .rw-send {
+    padding: 0.55rem 0.85rem;
+  }
+}
+@media (max-height: 34rem) and (max-width: 51.25rem) {
+  .rw-shell.rw-active .rw-bar,
+  .rw-shell.rw-active .rw-footer {
+    display: none;
+  }
+  .rw-shell.rw-active .rw-inner {
+    padding: 0.5rem 0;
+  }
+  .rw-shell.rw-active .rw-log {
+    min-height: 4rem;
+  }
+  .rw-shell.rw-active .rw-compose {
+    padding: 0.62rem 0.83rem;
+  }
+  .rw-shell.rw-active .rw-compose .brum-prompt {
+    min-height: 1.8rem;
+    max-height: 10vh;
+  }
+  .rw-shell.rw-active .rw-loghead {
+    padding: 0 1rem;
+  }
+  .rw-shell.rw-active .rw-main {
+    overflow: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rw-shell *,
+  .rw-shell *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Coding studio */
+.rw-shell {
+  --mono: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+}
+.rw-shell .rw-brand {
+  gap: 0.74rem;
+}
+.rw-shell .rw-brand .cs-name {
+  display: flex;
+  flex-direction: column;
+  letter-spacing: 0;
+  line-height: 1;
+  gap: 0.25rem;
+  text-align: left;
+}
+.rw-shell .cs-name > span {
+  line-height: 1.03;
+}
+.rw-shell .cs-name > small {
+  font:
+    400 0.875rem/1.1 Rockrose,
+    sans-serif;
+  letter-spacing: 0.004em;
+  -webkit-text-stroke: 0;
+  color: var(--sub);
+}
+.rw-shell .rw-brand .rw-logo {
+  width: 2.77rem;
+  height: 2.77rem;
+}
+.rw-shell .rw-top {
+  min-height: clamp(4.85rem, 9.3vh, 5.8rem);
+}
+.rw-shell .rw-desk {
+  padding: clamp(2.15rem, 5.7vh, 4.2rem) 0 clamp(2.12rem, 6.15vh, 4.9rem);
+}
+.rw-shell .rw-salute {
+  margin-bottom: 1.1rem;
+}
+.rw-shell .rw-intro h1 {
+  font-size: clamp(3.25rem, 5.52vw, 5.15rem);
+  margin-bottom: clamp(1.65rem, 3.8vh, 2.7rem);
+}
+.rw-shell .rw-intro h1 em {
+  line-height: 1.14;
+}
+.rw-shell .rw-compose {
+  padding-top: 0.95rem;
+}
+.rw-shell .cs-modes {
+  display: flex;
+  align-items: center;
+  gap: 0.49rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0 0 0.85rem;
+  margin-bottom: 1rem;
+}
+.rw-shell .cs-modes button {
+  font-size: 0.92rem;
+  gap: 0.45rem;
+  color: var(--sub);
+  padding: 0.47rem 0.8rem;
+  font-weight: 400;
+  border-radius: 0.64rem;
+  justify-content: center;
+  min-height: 2.24rem;
+}
+.rw-shell .cs-modes button:hover {
+  background: var(--canvas);
+}
+.rw-shell .cs-modes .rw-ic {
+  width: 1.105rem;
+  height: 1.105rem;
+}
+.rw-shell .cs-modes button[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--wine);
+  font-weight: 700;
+}
+.rw-shell .rw-compose .brum-prompt {
+  min-height: clamp(3.12rem, 6.4vh, 4.05rem);
+  tab-size: 4;
+}
+.rw-shell .rw-compose .brum-prompt.cs-input-code {
+  font: 400 1rem/1.44 var(--mono);
+  letter-spacing: -0.025em;
+}
+.rw-shell .rw-compose .brum-prompt::placeholder {
+  font-family: Rockrose, system-ui, sans-serif;
+  letter-spacing: -0.008em;
+}
+.rw-shell .rw-models .rw-ic-code {
+  color: var(--accent);
+}
+.rw-shell .rw-iconbtn.rw-insert .rw-ic {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.rw-shell .rw-send .rw-ic {
+  stroke-width: 1.8;
+  width: 1.08rem;
+  height: 1.08rem;
+}
+.rw-shell .cs-help {
+  font-size: 0.84rem;
+  color: var(--sub);
+  margin-top: 0.76rem;
+}
+.rw-shell .cs-over {
+  color: var(--accent);
+  font-weight: 700;
+}
+.rw-shell .rw-tile > .rw-ic-up {
+  display: none;
+}
+.rw-shell .rw-summary > span {
+  font-size: 0.875rem;
+}
+.rw-shell .rw-footer {
+  font-size: 0.875rem;
+}
+.rw-shell .rw-tile:nth-child(2) .rw-tile-icon {
+  background: #eee8f5;
+  color: #714c8d;
+}
+.rw-shell .rw-tile:nth-child(3) .rw-tile-icon {
+  background: #f8ebdf;
+  color: #92522d;
+}
+.rw-shell .rw-suggestion .cs-sample {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.9rem;
+  color: var(--sub);
+}
+.rw-shell .rw-suggestion > span {
+  min-width: 0;
+}
+.rw-shell .cs-usercode {
+  font: 400 0.94rem/1.55 var(--mono);
+  tab-size: 4;
+}
+.rw-shell .cs-codehead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  background: var(--hover);
+  color: var(--wine);
+  padding: 0.68rem 1rem;
+  font:
+    400 0.89rem/1.5 Rockrose,
+    sans-serif;
+}
+.rw-shell .cs-codehead button {
+  font-size: 0.89rem;
+  gap: 0.4rem;
+}
+.rw-shell .cs-codehead button .rw-ic {
+  width: 1rem;
+  height: 1rem;
+}
+.rw-shell .rw-code pre {
+  tab-size: 4;
+}
+.rw-shell .cs-level,
+.rw-shell .cs-pick {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.rw-shell .cs-level {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 1.3rem;
+  color: var(--sub);
+  font-size: 0.875rem;
+}
+.rw-shell .cs-pick {
+  position: relative;
+  min-width: 0;
+  color: var(--wine);
+}
+.rw-shell .cs-pick .rw-ic {
+  position: absolute;
+  left: 0.8rem;
+  pointer-events: none;
+}
+.rw-shell .cs-pick .rw-ic-chev {
+  left: auto;
+  right: 0.8rem;
+}
+.rw-shell .cs-pick select {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 0.68rem;
+  appearance: none;
+  background: var(--canvas);
+  padding: 0.62rem 2.12rem 0.62rem 2.45rem;
+  color: var(--wine);
+  font:
+    400 0.94rem/1.4 Rockrose,
+    sans-serif;
+  min-width: 0;
+}
+.rw-shell .cs-pick select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.rw-shell .cs-question p {
+  color: var(--ink);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+.rw-shell .cs-question pre {
+  overflow: auto;
+  font: 400 0.94rem/1.7 var(--mono);
+  padding: 1.23rem 1.12rem;
+  background: #341c2d;
+  color: #ffedf4;
+  border-radius: 0.92rem;
+  margin: 1rem 0;
+}
+.rw-shell .cs-question code,
+.rw-shell .cs-answers code {
+  color: inherit;
+  font: inherit;
+}
+.rw-shell .cs-answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.56rem;
+}
+.rw-shell .cs-answers button {
+  font: 400 0.92rem/1.4 var(--mono);
+  border: 1px solid var(--border);
+  border-radius: 0.76rem;
+  padding: 0.9rem 0.65rem;
+  flex: 1;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--paper);
+  gap: 0.35rem;
+}
+.rw-shell .cs-answers .rw-ic {
+  height: 1.05rem;
+  width: 1.05rem;
+}
+.rw-shell .cs-answers button:enabled:hover,
+.rw-shell .cs-answers .cs-incorrect {
+  background: var(--hover);
+  border-color: var(--accent);
+  color: var(--wine);
+}
+.rw-shell .cs-answers .cs-correct {
+  color: #184f43;
+  background: #e3f6ea;
+  border-color: #57a385;
+}
+.rw-shell .cs-explain p {
+  margin-top: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.58;
+}
+.rw-shell .cs-explain strong {
+  color: var(--ink);
+}
+.rw-shell .cs-hint {
+  color: var(--accent);
+  min-height: 2.5rem;
+  font-size: 0.94rem;
+}
+.rw-shell .cs-practice-actions:not(:empty) {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.1rem;
+}
+.rw-shell.rw-active .cs-modes {
+  gap: 0.3rem;
+  justify-content: space-between;
+}
+.rw-shell.rw-active .cs-modes button {
+  padding: 0.49rem 0.55rem;
+  font-size: 0.875rem;
+}
+.rw-shell.rw-active .rw-question.cs-usercode {
+  font: 400 0.91rem/1.59 var(--mono);
+}
+.rw-shell.rw-active .rw-question.cs-usercode,
+.rw-shell .rw-code pre {
+  tab-size: 4;
+}
+
+@media (max-width: 73rem) {
+  .rw-shell .rw-art {
+    width: 45%;
+    right: 0;
+  }
+  .rw-shell .cs-modes {
+    gap: 0.35rem;
+    justify-content: space-between;
+  }
+  .rw-shell .cs-modes button {
+    padding: 0.49rem 0.57rem;
+  }
+  .rw-shell.rw-active .cs-modes .rw-ic {
+    display: none;
+  }
+}
+@media (max-width: 59rem) {
+  .rw-shell .rw-intro h1 {
+    font-size: clamp(2.64rem, 6vw, 3.56rem);
+  }
+  .rw-shell .cs-modes button {
+    padding: 0.46rem 0.49rem;
+    gap: 0.32rem;
+    font-size: 0.88rem;
+  }
+  .rw-shell .rw-brand .rw-logo {
+    width: 2.42rem;
+    height: 2.42rem;
+  }
+  .rw-shell .rw-brand {
+    gap: 0.54rem;
+  }
+  .rw-shell .rw-art {
+    width: 45%;
+    right: 0.3%;
+  }
+  .rw-shell .rw-iconbtn.rw-insert .rw-ic {
+    height: 1.08rem;
+    width: 1.08rem;
+  }
+  .rw-shell.rw-active .cs-modes button {
+    padding: 0.5rem 0.37rem;
+  }
+}
+@media (max-width: 51.25rem) {
+  .rw-shell .rw-art {
+    width: 44%;
+    right: 0.3%;
+  }
+  .rw-shell .rw-top {
+    min-height: 4.6rem;
+  }
+  .rw-shell .cs-modes .rw-ic {
+    display: none;
+  }
+  .rw-shell .cs-modes button {
+    padding: 0.45rem 0.8rem;
+  }
+  .rw-shell .rw-summary > span {
+    font-size: 0.875rem;
+  }
+  .rw-shell.rw-active .cs-modes {
+    padding-bottom: 0.42rem;
+    margin-bottom: 0.62rem;
+  }
+  .rw-shell.rw-active .cs-modes button {
+    padding: 0.34rem 0.61rem;
+    min-height: 2rem;
+  }
+  .rw-shell.rw-active .cs-help {
+    display: none;
+  }
+}
+@media (max-width: 42rem) {
+  .rw-shell .rw-brand span.cs-name {
+    gap: 0.14rem;
+  }
+  .rw-shell .cs-name > small {
+    font-size: 0.81rem;
+    letter-spacing: -0.02em;
+  }
+  .rw-shell .rw-brand .rw-logo {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+  .rw-shell .rw-brand {
+    gap: 0.4rem;
+  }
+  .rw-shell .rw-desk {
+    padding: 0 0 1.72rem;
+  }
+  .rw-shell .rw-art {
+    width: 48.5%;
+    height: 53vw;
+    inset: 0.24rem 1.8% auto auto;
+    mask-image: none;
+  }
+  .rw-shell .rw-art img {
+    mask-image: none;
+    object-position: 50% 50%;
+  }
+  .rw-shell.rw-night .rw-art {
+    mask-image: radial-gradient(ellipse 51% 53% at 50% 52%, black 54%, transparent);
+  }
+  .rw-shell .rw-intro {
+    min-height: 55vw;
+    width: 54.8%;
+    padding: 0.75rem 0 0.45rem;
+  }
+  .rw-shell .rw-salute {
+    font-size: 0.875rem;
+    gap: 0.35rem;
+    margin-bottom: 0.85rem;
+  }
+  .rw-shell .rw-intro h1 {
+    font-size: 7.98vw;
+    line-height: 1.12;
+    margin: 0 0 0.4rem;
+  }
+  .rw-shell .rw-intro h1 em {
+    font-size: 1.09em;
+  }
+  .rw-shell .rw-compose {
+    padding-top: 0.76rem;
+  }
+  .rw-shell .cs-modes {
+    gap: 0.28rem;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.65rem;
+  }
+  .rw-shell .cs-modes button {
+    padding: 0.43rem 0.63rem;
+    min-height: 2.17rem;
+    font-size: 0.899rem;
+  }
+  .rw-shell .rw-compose .brum-prompt {
+    min-height: 3.15rem;
+  }
+  .rw-shell .rw-footer .rw-bound {
+    font-size: 0.82rem;
+  }
+  .rw-shell .rw-sectionhead h2 {
+    font-size: 1.39rem;
+  }
+  .rw-shell .cs-answers button {
+    font-size: 0.88rem;
+    padding: 0.8rem 0.5rem;
+  }
+  .rw-shell .cs-question pre {
+    font-size: 0.83rem;
+    padding: 1rem 0.92rem;
+  }
+  .rw-shell .cs-level {
+    margin-bottom: 1rem;
+  }
+}
+@media (max-width: 23.5rem) {
+  .rw-shell .cs-modes button,
+  .rw-shell.rw-active .cs-modes button {
+    padding: 0.43rem 0.36rem;
+    font-size: 0.875rem;
+  }
+  .rw-shell .cs-name > small {
+    font-size: 0.78rem;
+  }
+  .rw-shell .rw-brand .rw-logo {
+    width: 1.88rem;
+    height: 1.88rem;
+  }
+  .rw-shell .rw-sectionhead h2 {
+    font-size: 1.23rem;
+  }
+  .rw-shell .rw-salute {
+    font-size: 0.81rem;
+    display: block;
+  }
+  .rw-shell .rw-salute .rw-ic {
+    display: none;
+  }
+  .rw-shell .rw-intro h1 {
+    font-size: 7.8vw;
+  }
+  .rw-shell .rw-sectionhead .rw-all {
+    font-size: 0.84rem;
+  }
+  .rw-shell .rw-controls {
+    gap: 0.4rem;
+  }
+  .rw-shell .rw-compose {
+    padding-left: 0.71rem;
+    padding-right: 0.71rem;
+  }
+  .rw-shell .rw-art {
+    width: 47%;
+    right: 1.4%;
+  }
+}
+@media (max-height: 33rem) and (max-width: 51.25rem) {
+  .rw-shell.rw-active .cs-modes {
+    display: none;
+  }
+}
+/* The supplied WebP includes transparent gutters. Fit the whole orbit around the figures. */
+.rw-shell {
+  --ink: #301c40;
+  --wine: #632261;
+  --accent: #b42c74;
+  --sub: #624e70;
+  --soft: #786684;
+  --line: #eee2f1;
+  --light: #fffcff;
+  --canvas: #fcf6ff;
+  --paper: #fff;
+  --input: #fff;
+  --hover: #fcf0f9;
+  --tint: #fce3f1;
+  --border: #e6cce3;
+  --shadow: 0 16px 48px -12px #80316a26, 0 3px 9px #64265605;
+  --card-shadow: 0 4px 18px #7c39640a;
+  --primary: linear-gradient(110deg, #bf307b, #873ab7);
+  --display: linear-gradient(105deg, #d3307e 6%, #9731ae 93%);
+  --hero: radial-gradient(ellipse at 78% 60%, #f4d8f570, transparent 51%),
+    linear-gradient(118deg, #fff8fb 1%, #fff1f7 48%, #f4eeff 100%);
+}
+.rw-shell.rw-night {
+  --ink: #fdf1ff;
+  --wine: #f5c0ee;
+  --accent: #ff92cf;
+  --sub: #e2cfea;
+  --soft: #c6afce;
+  --line: #4b345a;
+  --light: #20162d;
+  --canvas: #2a1e39;
+  --paper: #2e2040;
+  --input: #2e2040;
+  --hover: #3f284f;
+  --tint: #51284d;
+  --border: #61446b;
+  --primary: linear-gradient(110deg, #fa95cb, #d0a7ff);
+  --on-primary: #301b3e;
+  --display: linear-gradient(110deg, #ff88c7, #d4a2ff);
+  --hero: radial-gradient(ellipse at 78% 60%, #73439d44, transparent 54%),
+    linear-gradient(118deg, #25182f, #301b3e 51%, #261939);
+}
+.rw-shell.rw-night .rw-logo {
+  filter: drop-shadow(0 0 2px rgba(255, 192, 243, 0.5333333333));
+}
+.rw-shell .rw-brand .cs-name > span,
+.rw-shell .rw-logtitle span {
+  -webkit-text-stroke: 0;
+  font:
+    700 1.68rem/1 Rockrose,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.054em;
+  color: var(--ink);
+}
+.rw-shell .rw-brand .cs-name > span b,
+.rw-shell .rw-nav .rw-current {
+  color: var(--accent);
+}
+.rw-shell .rw-nav .rw-current::after {
+  height: 3px;
+  border-radius: 1rem 1rem 0 0;
+  background: var(--primary);
+}
+.rw-shell .rw-avatar {
+  font-size: 1.06rem;
+  font-weight: 700;
+}
+.rw-shell .rw-salute {
+  color: var(--sub);
+}
+.rw-shell .rw-sectionhead h2,
+.rw-shell .rw-sheet-head h2 {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.rw-shell .rw-sectionhead h2 {
+  font-size: 1.52rem;
+}
+.rw-shell .rw-sheet-head h2 {
+  font-size: 1.8rem;
+}
+.rw-shell .rw-primary.rw-send {
+  box-shadow: 0 5px 15px -4px rgba(155, 41, 113, 0.262745098);
+}
+.rw-shell .rw-primary.rw-send:disabled {
+  opacity: 0.93;
+}
+.rw-shell .cs-modes button[aria-pressed='true'] {
+  color: var(--accent);
+}
+.rw-shell .rw-tile:nth-child(2) .rw-tile-icon {
+  background: #f1e5ff;
+  color: #8043ad;
+}
+.rw-shell .rw-tile:nth-child(3) .rw-tile-icon {
+  background: #e8eeff;
+  color: #5353a0;
+}
+.rw-shell.rw-night .rw-tile:nth-child(2) .rw-tile-icon {
+  background: #472961;
+  color: #e5c3fe;
+}
+.rw-shell.rw-night .rw-tile:nth-child(3) .rw-tile-icon {
+  background: #323268;
+  color: #d3d5ff;
+}
+.rw-shell .cs-question pre {
+  background: #2b1b3c;
+  color: #fff1fc;
+}
+.rw-shell .rw-logtitle span {
+  font-size: 1.42rem;
+}
+.rw-shell .rw-thinking .rw-logo {
+  width: 1.65rem;
+  height: 1.65rem;
+  margin-right: 0.35rem;
+}
+.rw-shell.rw-active .rw-intro h1 {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  font-size: clamp(1.7rem, 2.95vw, 2.67rem);
+}
+.rw-shell:not(.rw-active) .rw-intro h1 {
+  font:
+    700 clamp(2.5rem, 5.55vw, 5.18rem) / 1.05 Rockrose,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.062em;
+}
+.rw-shell:not(.rw-active) .rw-intro h1 em {
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.13;
+  font-size: 1em;
+  letter-spacing: inherit;
+  width: fit-content;
+  padding-right: 0.06em;
+  padding-bottom: 0.045em;
+  background: var(--display);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.rw-shell:not(.rw-active) .rw-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inset: 0 max(3%, (100% - 84rem) / 2) 0 auto;
+  width: min(44%, 40rem);
+  height: auto;
+  overflow: visible;
+  mix-blend-mode: normal;
+  mask-image: none;
+}
+.rw-shell:not(.rw-active) .rw-art img {
+  flex: none;
+  max-width: none;
+  width: 146%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  object-position: 50% 50%;
+  mask-image: none;
+}
+.rw-shell:not(.rw-active) .rw-art::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 -20%;
+  background-image: radial-gradient(var(--accent) 0.85px, transparent 1.15px);
+  background-position: center;
+  background-size: 19px 19px;
+  opacity: 0.13;
+  mask-image: radial-gradient(ellipse at center, black 42%, transparent 74%);
+}
+
+@media (max-width: 73rem) {
+  .rw-shell:not(.rw-active) .rw-art {
+    right: 1.9%;
+  }
+}
+@media (max-width: 59rem) {
+  .rw-shell .rw-brand .cs-name > span {
+    font-size: 1.5rem;
+  }
+  .rw-shell:not(.rw-active) .rw-art {
+    right: 1.3%;
+  }
+  .rw-shell:not(.rw-active) .rw-intro h1 {
+    font-size: 6.1vw;
+  }
+}
+@media (max-width: 51.25rem) {
+  .rw-shell.rw-active .rw-logtitle {
+    display: flex;
+    flex: none;
+  }
+  .rw-shell.rw-active .rw-logtitle span {
+    display: none;
+  }
+  .rw-shell.rw-active .rw-mobile-title {
+    margin-right: auto;
+  }
+  .rw-shell.rw-active .rw-loghead {
+    gap: 0.66rem;
+  }
+}
+@media (max-width: 42rem) {
+  .rw-shell .rw-brand .cs-name > span {
+    font-size: 1.32rem;
+  }
+  .rw-shell:not(.rw-active) .rw-art {
+    inset: 0 1% auto auto;
+    width: 47%;
+    height: 54vw;
+  }
+  .rw-shell:not(.rw-active) .rw-intro h1 {
+    font-size: 7.14vw;
+    line-height: 1.12;
+    margin-top: 0.2rem;
+  }
+  .rw-shell:not(.rw-active) .rw-intro h1 em {
+    font-size: 1.06em;
+  }
+  .rw-shell .rw-sectionhead h2 {
+    font-size: 1.31rem;
+  }
+  .rw-shell .rw-sheet-head h2 {
+    font-size: 1.47rem;
+  }
+}
+@media (max-width: 23.5rem) {
+  .rw-shell .rw-brand .cs-name > span {
+    font-size: 1.2rem;
+  }
+  .rw-shell .rw-sectionhead h2 {
+    font-size: 1.2rem;
+  }
+}
+@media (forced-colors: active) {
+  .rw-shell:not(.rw-active) .rw-intro h1 em {
+    color: CanvasText;
+  }
+  .rw-shell .rw-primary {
+    border: 1px solid ButtonText;
+  }
+}
+.rw-shell.rw-active .rw-intro h1 {
+  padding-bottom: 0;
+  line-height: 1.21;
+}
+.rw-shell.rw-active .rw-message {
+  line-height: 1.6;
+}
+.rw-shell.rw-active .rw-code {
+  margin: 0.96rem 0;
+}
+
+@media (min-width: 42.01rem) and (max-width: 51.25rem) {
+  .rw-shell:not(.rw-active) .rw-art {
+    width: 41.6%;
+    right: 1.8%;
+  }
+}

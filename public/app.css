@@ -1,0 +1,235 @@
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  margin: 0;
+  background: #fffaff;
+}
+body:has(.rw-sheet[open]) {
+  overflow: hidden;
+}
+.rw-shell .rw-logo {
+  object-fit: contain;
+}
+.rw-shell .rw-insert {
+  width: auto;
+  padding: 0.35rem 0.5rem;
+  white-space: nowrap;
+  border-radius: 0.65rem;
+  font-size: 0.875rem;
+  gap: 0.4rem;
+}
+.rw-insert span {
+  display: none;
+}
+.rw-shell .rw-compose {
+  container-type: inline-size;
+}
+@container (min-width: 27rem) {
+  .rw-insert span {
+    display: inline;
+  }
+}
+.rw-shell .rw-compose .brum-prompt {
+  field-sizing: content;
+  max-height: min(14rem, 26vh);
+  overflow-y: auto;
+}
+.rw-shell .rw-footer .ai-status {
+  gap: 0.38rem;
+  color: var(--sub);
+}
+.rw-shell .ai-status .rw-ic {
+  width: 1rem;
+  height: 1rem;
+}
+.rw-shell .rw-message p code {
+  font-family: var(--mono);
+  font-size: 0.93em;
+  border-radius: 0.3em;
+  background: var(--hover);
+  padding: 0.09em 0.24em;
+}
+.rw-shell .rw-message p {
+  white-space: pre-wrap;
+  word-break: normal;
+}
+.rw-shell .rw-message p + p {
+  margin-top: 0.75em;
+}
+.rw-shell .rw-message .rw-code {
+  margin: 0.7em 0;
+}
+.rw-shell .rw-meta span {
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.rw-shell .rw-code pre {
+  white-space: pre;
+  overflow: auto;
+  max-width: 100%;
+}
+.rw-shell .rw-message,
+.rw-shell .rw-log,
+.rw-shell .rw-desk {
+  min-width: 0;
+}
+.rw-shell .rw-thread {
+  position: relative;
+  scroll-behavior: auto;
+}
+.rw-shell .rw-compose .rw-count {
+  text-align: right;
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+.rw-shell .rw-sheet .provider {
+  font-size: 0.95rem;
+  color: var(--sub);
+}
+.rw-shell .rw-sheet h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.06rem;
+  color: var(--wine);
+  margin: 0 0 0.55rem;
+}
+.rw-shell .provider .rw-ic {
+  color: var(--accent);
+}
+.rw-shell .provider + .provider {
+  margin-top: 1.35rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.35rem;
+}
+.rw-shell .provider button {
+  margin-top: 1rem;
+}
+.rw-shell .rw-sheet a {
+  display: inline;
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.rw-shell .rw-sheet .rw-muted {
+  margin: 0.86rem 0;
+  color: var(--sub);
+}
+.rw-shell .rw-sheet .rw-primary {
+  min-height: 2.65rem;
+  gap: 0.6rem;
+  padding: 0.7rem 1.1rem;
+}
+.rw-shell .rw-sheet .rw-primary .rw-ic {
+  color: inherit;
+  width: 1.12rem;
+  height: 1.12rem;
+}
+.rw-shell .provider p + p {
+  margin-top: 0.7rem;
+}
+.rw-shell .provider .selected {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+.rw-shell button.mini {
+  color: var(--wine);
+  font-weight: 700;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 2rem;
+  font-size: 0.9rem;
+}
+.rw-shell button.mini:hover {
+  background: var(--hover);
+}
+.rw-shell .provider .mini {
+  display: flex;
+}
+.rw-shell #connection-error:not(:empty) {
+  color: var(--accent);
+  margin-top: 0.65rem;
+}
+.rw-shell .controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-top: 0.6rem;
+}
+.rw-shell .controls .rw-filter {
+  min-width: 0;
+  flex: 1;
+  max-width: 100%;
+}
+.rw-shell .rw-found {
+  margin-top: 0.7rem;
+}
+.rw-shell .history-item {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.rw-shell .history-item .rw-row {
+  min-width: 0;
+}
+.rw-shell .history-item small {
+  white-space: nowrap;
+}
+.rw-shell .cs-hint {
+  margin-top: 0.65rem;
+}
+.rw-shell .cs-explain #hint {
+  margin-top: 0.4rem;
+}
+.rw-shell .cs-question pre {
+  max-width: 100%;
+}
+.rw-shell #toast {
+  position: fixed;
+  bottom: max(1.6rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 1.3rem;
+  box-shadow: var(--shadow);
+  z-index: 100;
+  max-width: 90vw;
+  width: max-content;
+  pointer-events: none;
+  font-size: 0.94rem;
+  padding: 0.75rem 1.15rem;
+}
+@container (max-width: 21rem) {
+  .rw-shell .rw-controls {
+    gap: 0.35rem;
+  }
+  .rw-shell .rw-send .rw-ask,
+  .rw-shell .cs-examples .rw-ic-chev {
+    display: none;
+  }
+  .rw-shell .rw-send .rw-ask-mini {
+    display: inline;
+  }
+}
+@media (max-width: 24rem) {
+  .rw-shell .rw-footer .rw-bound {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .rw-shell .cs-modes button {
+    padding: 0.35rem;
+  }
+  .rw-shell .cs-modes .rw-ic {
+    display: none;
+  }
+  .rw-shell .cs-modes {
+    gap: 0.3rem;
+    justify-content: space-between;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "brumgpt-code-studio",
+  "version": "1.0.0",
+  "description": "A personal coding assistant with streamed answers and short programming exercises.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  }
+}

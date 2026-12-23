@@ -5,7 +5,7 @@ import { events } from '../public/engine.js';
 import { headersFor } from '../src/headers.js';
 
 const origin = 'https://studio.example';
-const start = { question: 'What happens at the last index?', mode: 'debug', history: [], language: 'en' };
+const start = { question: 'What happens at the last index?', mode: 'debug', history: [] };
 const post = (path, data = {}, headers = {}) =>
   new Request(origin + '/api/' + path, {
     method: 'POST',
@@ -160,7 +160,7 @@ test('every mode gives distinct guidance and user text stays a user message', ()
     ['system', 'user', 'assistant', 'user'],
   );
   assert.equal(prompts[0].at(-1).content, start.question);
-  assert.match(messagesFor({ ...start, language: 'zh-cn' })[0].content, /Simplified Chinese/);
+  assert.match(messagesFor(start)[0].content, /British English/);
 });
 test('chat requests only the free router, forwards the session, and streams split UTF-8 safely', async () => {
   let call;

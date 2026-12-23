@@ -29,18 +29,11 @@ const storage = {
     try {
       localStorage.setItem('studio.v1.' + key, value);
     } catch {
-      notice(
-        tr(
-          'Storage is full or blocked. Changes will only last in this tab.',
-          '无法保存。更改只能在此标签页中保留。',
-        ),
-      );
+      notice('Storage is full or blocked. Changes will only last in this tab.');
     }
   },
 };
-let lang = storage.read('lang') === 'zh-cn' ? 'zh-cn' : 'en',
-  t = content[lang];
-const tr = (en, zh) => (lang === 'zh-cn' ? zh : en);
+const t = content;
 let dark = storage.read('dark') === 'yes',
   name = storage.read('name'),
   mode = 'ask';
@@ -91,10 +84,10 @@ function showError(message) {
 }
 function modelText() {
   return getModel() === 'remote'
-    ? tr('OpenRouter · Free models', 'OpenRouter · 免费模型')
+    ? 'OpenRouter · Free models'
     : getModel() === 'device'
-      ? tr('On-device AI', '设备端 AI')
-      : tr('Connect AI', '连接 AI');
+      ? 'On-device AI'
+      : 'Connect AI';
 }
 function connectionUI() {
   const status = $('.ai-status');
@@ -111,17 +104,15 @@ function updateHeader() {
     icon(h >= 18 ? 'moon' : 'day') +
       '<span>' +
       esc(h < 12 ? t.morning : h < 18 ? t.afternoon : t.evening) +
-      (name ? tr(', ', '，') + esc(name.split(/\s+/)[0]) : '') +
+      (name ? ', ' + esc(name.split(/\s+/)[0]) : '') +
       '</span>',
   );
-  put('.rw-lang', icon('globe') + '<span>' + t.languageName + '</span>' + icon('chev'));
   put('.rw-theme', icon(dark ? 'sun' : 'moon'));
   put('.rw-hamburger', icon('menu'));
   $('.rw-avatar').textContent = Array.from(name || 'B')[0].toUpperCase();
   label($('.rw-hamburger'), t.menu);
   label($('.rw-theme'), dark ? t.light : t.dark);
   label($('.rw-account'), t.account + (name ? ' · ' + name : ''));
-  label($('.rw-lang'), t.languageButton);
 }
 function renderControls() {
   const inCode = mode !== 'ask' || editor.value.includes('\n');
@@ -139,8 +130,8 @@ function renderControls() {
   $('.rw-count').textContent = editor.value.length + ' / 20000';
   const send = $('.rw-send');
   send.disabled = !busy && (!ready || !editor.value.trim());
-  const sendText = tr('Send', '发送'),
-    stop = tr('Stop', '停止');
+  const sendText = 'Send',
+    stop = 'Stop';
   send.innerHTML = busy
     ? icon('stop') + stop
     : '<span class="rw-ask">' +
@@ -176,22 +167,18 @@ function tile(value, key, title, detail, action) {
 }
 function recent() {
   const show = chats.length > 0;
-  $('.rw-sectionhead h2').textContent = show ? t.recent : tr('Try an example', '试试示例');
+  $('.rw-sectionhead h2').textContent = show ? t.recent : 'Try an example';
   const view = $('.rw-all');
   view.dataset.action = show ? 'history' : 'examples';
   view.textContent = t.all;
   const date = (stamp) =>
-    new Date(stamp).toLocaleString(tr('en-GB', 'zh-CN'), {
+    new Date(stamp).toLocaleString('en-GB', {
       day: 'numeric',
       month: 'short',
       hour: '2-digit',
       minute: '2-digit',
     });
-  const details = [
-    tr('Python · IndexError', 'Python · 下标越界'),
-    tr('Python · Project idea', 'Python · 项目灵感'),
-    tr('SQL · WHERE and HAVING', 'SQL · WHERE 和 HAVING'),
-  ];
+  const details = ['Python · IndexError', 'Python · Project idea', 'SQL · WHERE and HAVING'];
   put(
     '.rw-recents',
     show
@@ -233,9 +220,7 @@ function view() {
   connectionUI();
   renderControls();
 }
-function translate() {
-  t = content[lang];
-  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+function renderText() {
   for (const node of $$('[data-i]')) node.textContent = t[node.dataset.i];
   updateHeader();
   $('.rw-art img').alt = t.illustration;
@@ -259,7 +244,7 @@ function translate() {
   put('.cs-examples', icon('code') + '<span>' + t.library + '</span>' + icon('chev'));
   put('.rw-back', icon('studio') + t.studio);
   put('.rw-new', icon('new') + t.newTab);
-  put('.rw-mobile-new', icon('new') + tr('New chat', '新对话'));
+  put('.rw-mobile-new', icon('new') + 'New chat');
   put('.rw-logsearch', icon('history'));
   label($('.rw-logsearch'), t.search);
   label($('dialog .rw-iconbtn'), t.close);
@@ -318,11 +303,7 @@ function renderThread() {
         t.copy +
         '</button><span>' +
         esc(model) +
-        (interrupted
-          ? tr(' · Interrupted', ' · 已中断')
-          : truncated
-            ? tr(' · Length limit', ' · 长度限制')
-            : '') +
+        (interrupted ? ' · Interrupted' : truncated ? ' · Length limit' : '') +
         '</span></div></article>',
     )
     .join('');
@@ -333,7 +314,7 @@ function renderThread() {
         '<article id="stream" class="rw-message"><div class="rw-thinking" role="status">' +
         robot +
         '<span>' +
-        tr('Working on it', '正在思考') +
+        'Working on it' +
         '</span><i></i><i></i><i></i></div></article>',
     );
   const last = thread.querySelector('article:last-of-type');
@@ -342,35 +323,22 @@ function renderThread() {
 
 function errorMessage(error, deviceOnly) {
   if (error.name === 'TimeoutError' || error.message === '504')
-    return tr('The reply timed out. Your question is still here.', '请求超时。问题仍保留在输入框中。');
-  if (deviceOnly)
-    return tr(
-      'The on-device model could not answer. Try a shorter question or choose OpenRouter.',
-      '设备端模型无法回答。请缩短问题或选择 OpenRouter。',
-    );
+    return 'The reply timed out. Your question is still here.';
+  if (deviceOnly) return 'The on-device model could not answer. Try a shorter question or choose OpenRouter.';
   switch (error.message) {
     case '401':
-      return tr('Your connection has expired. Reconnect to OpenRouter.', '请重新连接 OpenRouter。');
+      return 'Your connection has expired. Reconnect to OpenRouter.';
     case '400':
     case '413':
-      return tr('Try a shorter question or start a new chat.', '请缩短问题或开始新对话。');
+      return 'Try a shorter question or start a new chat.';
     case '429':
     case '503':
-      return tr(
-        'Free models are busy or the request limit has been reached. Try again later.',
-        '免费模型繁忙或已达到请求限制，请稍后再试。',
-      );
+      return 'Free models are busy or the request limit has been reached. Try again later.';
     case '402':
     case '403':
-      return tr(
-        'Check model access and privacy settings in OpenRouter. No paid model was selected.',
-        '请检查 OpenRouter 的模型权限和隐私设置。',
-      );
+      return 'Check model access and privacy settings in OpenRouter. No paid model was selected.';
     default:
-      return tr(
-        'The connection stopped before the answer was complete. Try again or switch models.',
-        '连接已断开，请重试或切换模型。',
-      );
+      return 'The connection stopped before the answer was complete. Try again or switch models.';
   }
 }
 
@@ -421,7 +389,7 @@ async function send() {
         onText,
       );
     } else {
-      const response = await api('chat', { question, mode: task, history, language: lang }, signal);
+      const response = await api('chat', { question, mode: task, history }, signal);
       result = await events(response.body, onText);
     }
     signal.throwIfAborted();
@@ -455,7 +423,7 @@ async function send() {
     pending = null;
     view();
     if (problem) showError(problem);
-    else if (broken) notice(tr('Stopped', '已停止'));
+    else if (broken) notice('Stopped');
   }
 }
 
@@ -507,7 +475,7 @@ const keysLink =
 function connect() {
   if (job) return;
   if (!ready) {
-    notice(tr('Checking available models…', '正在检查可用模型…'));
+    notice('Checking available models…');
     return;
   }
   const here = getModel();
@@ -517,69 +485,50 @@ function connect() {
   if (!auth.connected) {
     remote =
       '<p>' +
-      tr(
-        'Connect your account to ask a free model. BrumGPT requests a one-day key with a $0.01 limit. Review the settings before you approve.',
-        '连接自己的账号并使用免费模型。BrumGPT 申请一天有效、限额为 0.01 美元的密钥。请在批准前核对设置。',
-      ) +
+      'Connect your account to ask a free model. BrumGPT requests a one-day key with a $0.01 limit. Review the settings before you approve.' +
       '</p>' +
-      actionButton('authorise', tr('Connect OpenRouter', '连接 OpenRouter'), 'link', 'rw-primary');
+      actionButton('authorise', 'Connect OpenRouter', 'link', 'rw-primary');
   } else {
     remote =
       (here === 'remote'
-        ? '<p class="selected">' + icon('check') + tr('Using free models', '正在使用免费模型') + '</p>'
-        : actionButton('remote', tr('Use OpenRouter', '使用 OpenRouter'), 'layers', 'rw-primary')) +
+        ? '<p class="selected">' + icon('check') + 'Using free models' + '</p>'
+        : actionButton('remote', 'Use OpenRouter', 'layers', 'rw-primary')) +
       (auth.configured
-        ? '<p class="rw-muted">' +
-          tr('Connected through the local server.', '已通过本地服务器连接。') +
-          '</p>'
-        : actionButton(
-            'disconnect',
-            tr('Disconnect this browser', '断开本浏览器的连接'),
-            'logout',
-            'mini',
-          ) +
+        ? '<p class="rw-muted">' + 'Connected through the local server.' + '</p>'
+        : actionButton('disconnect', 'Disconnect this browser', 'logout', 'mini') +
           '<p class="rw-muted">' +
-          tr('You can revoke the key on ', '可在此处撤销密钥 ') +
+          'You can revoke the key on ' +
           keysLink +
           '.</p>');
   }
   let local = installed
-    ? tr('Ask questions in English with a model on this device.', '使用设备端模型进行英语问答。')
+    ? 'Ask questions in English with a model on this device.'
     : canInstall
-      ? tr(
-          'The English model needs a download of several GB. Use Wi-Fi and keep this window open.',
-          '英文模型需要下载数 GB 的文件。请连接 Wi-Fi 并保持此窗口打开。',
-        )
-      : tr(
-          'This browser does not offer a built-in language model. You can still use Practice without an account.',
-          '此浏览器没有内置语言模型。你仍然可以在无需账号的情况下使用编程练习。',
-        );
+      ? 'The English model needs a download of several GB. Use Wi-Fi and keep this window open.'
+      : 'This browser does not offer a built-in language model. You can still use Practice without an account.';
   modal(
     'connect',
-    tr('Connect AI', '连接 AI'),
+    'Connect AI',
     '<div class="provider"><h3>' +
       icon('spark') +
       'OpenRouter</h3>' +
       remote +
       '<p class="rw-muted">' +
-      tr(
-        'When you send, OpenRouter and the selected model provider receive your question and up to six recent exchanges. ',
-        '发送时，OpenRouter 和模型提供商将收到问题及最多六轮近期对话。',
-      ) +
+      'When you send, OpenRouter and the selected model provider receive your question and up to six recent exchanges. ' +
       t.share +
       '</p></div>' +
       '<div class="provider"><h3>' +
       icon('lock') +
-      tr('On-device AI', '设备端 AI') +
+      'On-device AI' +
       '</h3><p>' +
       local +
       '</p>' +
       (installed
         ? here === 'device'
-          ? '<p class="selected">' + icon('check') + tr('In use', '正在使用') + '</p>'
-          : actionButton('device', tr('Use on-device AI', '使用设备端 AI'), 'check', 'mini')
+          ? '<p class="selected">' + icon('check') + 'In use' + '</p>'
+          : actionButton('device', 'Use on-device AI', 'check', 'mini')
         : canInstall
-          ? actionButton('install', tr('Download model', '下载模型'), 'save', 'mini')
+          ? actionButton('install', 'Download model', 'save', 'mini')
           : '') +
       '</div><p id="connection-error" role="alert"></p>',
   );
@@ -603,10 +552,7 @@ async function authorise(button) {
   } catch {
     button.disabled = false;
     connectionError(
-      tr(
-        'Could not start the connection. Check that cookies and tab storage are allowed, then try again.',
-        '无法连接，请允许 Cookie 和标签页存储后重试。',
-      ),
+      'Could not start the connection. Check that cookies and tab storage are allowed, then try again.',
     );
   }
 }
@@ -621,10 +567,10 @@ async function disconnect(button) {
     }
     connectionUI();
     if (button.isConnected) sheet.close();
-    notice(tr('Disconnected from this browser.', '本浏览器已断开连接。'));
+    notice('Disconnected from this browser.');
   } catch {
     button.disabled = false;
-    connectionError(tr('Could not disconnect. Please try again.', '断开连接失败，请重试。'));
+    connectionError('Could not disconnect. Please try again.');
   }
 }
 async function install(button) {
@@ -632,9 +578,9 @@ async function install(button) {
   const task = new AbortController();
   download = task;
   button.disabled = true;
-  button.textContent = tr('Preparing download…', '准备下载…');
+  button.textContent = 'Preparing download…';
   try {
-    await installDevice(task.signal, (n) => (button.textContent = tr('Downloading ', '下载中 ') + n + '%'));
+    await installDevice(task.signal, (n) => (button.textContent = 'Downloading ' + n + '%'));
     if (!task.signal.aborted && button.isConnected) {
       device = 'available';
       choose('device');
@@ -643,9 +589,7 @@ async function install(button) {
     if (!task.signal.aborted && button.isConnected) {
       button.disabled = false;
       button.textContent = t.again;
-      connectionError(
-        tr('Download failed. Check available space and try again.', '下载失败，请检查可用空间后重试。'),
-      );
+      connectionError('Download failed. Check available space and try again.');
     }
   } finally {
     download = null;
@@ -710,13 +654,13 @@ function showHistory() {
                 esc(c.title) +
                 '</span><small>' +
                 esc(
-                  new Date(c.time).toLocaleDateString(tr('en-GB', 'zh-CN'), {
+                  new Date(c.time).toLocaleDateString('en-GB', {
                     day: 'numeric',
                     month: 'short',
                   }),
                 ) +
                 '</small></button><button class="rw-iconbtn" aria-label="' +
-                esc(tr('Delete ', '删除 ') + c.title) +
+                esc('Delete ' + c.title) +
                 '" data-action="remove" data-value="' +
                 esc(c.id) +
                 '">' +
@@ -724,9 +668,7 @@ function showHistory() {
                 '</button></div>',
             )
             .join('')
-        : '<p class="rw-muted">' +
-            (chats.length ? tr('No chats match your search.', '未找到匹配的对话。') : t.noRecent) +
-            '</p>',
+        : '<p class="rw-muted">' + (chats.length ? 'No chats match your search.' : t.noRecent) + '</p>',
     );
   }
   search.oninput = filter;
@@ -737,17 +679,14 @@ function confirmDelete(id) {
   if (!item) return;
   modal(
     'confirm',
-    tr('Delete this chat?', '删除此对话？'),
+    'Delete this chat?',
     '<p>' +
       esc(item.title) +
       '</p><p class="rw-muted">' +
-      tr(
-        'This will remove the conversation from this browser. You cannot undo it.',
-        '将从此浏览器删除该对话。此操作无法撤销。',
-      ) +
+      'This will remove the conversation from this browser. You cannot undo it.' +
       '</p><div class="controls">' +
-      actionButton('history', tr('Cancel', '取消'), 'close', 'mini') +
-      actionButton('delete', tr('Delete chat', '删除对话'), 'trash', 'rw-primary', id) +
+      actionButton('history', 'Cancel', 'close', 'mini') +
+      actionButton('delete', 'Delete chat', 'trash', 'rw-primary', id) +
       '</div>',
   );
 }
@@ -762,20 +701,19 @@ function removeChat(id) {
 function profile() {
   modal(
     'profile',
-    tr('Your studio', '你的工作室'),
+    'Your studio',
     '<label for="name">' +
-      tr('Display name', '显示名称') +
+      'Display name' +
       '</label><div class="controls"><label class="rw-filter"><input id="name" maxlength="32" value="' +
       esc(name) +
       '" placeholder="' +
-      tr('Your first name', '你的名字') +
+      'Your first name' +
       '"></label>' +
-      actionButton('rename', tr('Save', '保存'), 'check', 'rw-primary') +
+      actionButton('rename', 'Save', 'check', 'rw-primary') +
       '</div><p class="rw-muted">' +
-      tr('Your name stays in this browser.', '你的名字保留在此浏览器中。') +
+      'Your name stays in this browser.' +
       '</p>' +
       actionButton('connect', modelText(), 'layers') +
-      actionButton('language', t.language, 'globe') +
       actionButton('privacy', t.privacy, 'lock'),
   );
   $('#name').onkeydown = (e) => {
@@ -787,32 +725,23 @@ function privacy() {
     'privacy',
     t.privacy,
     '<div class="provider"><h3>' +
-      tr('In this browser', '在此浏览器中') +
+      'In this browser' +
       '</h3><p>' +
-      tr(
-        'Your last 60 chats, practice progress and preferences are saved in this browser. Anyone using this browser profile could read them. To remove a chat, use the bin in History. Clearing site data removes everything stored here.',
-        '最近 60 条对话、练习进度和偏好保存在此浏览器中。使用同一浏览器配置的人可以阅读它们。在历史记录中可删除单个对话，清除网站数据即可删除全部本地数据。',
-      ) +
+      'Your last 60 chats, practice progress and preferences are saved in this browser. Anyone using this browser profile could read them. To remove a chat, use the bin in History. Clearing site data removes everything stored here.' +
       '</p></div>' +
       '<div class="provider"><h3>' +
-      tr('When you ask BrumGPT', '当你提问时') +
+      'When you ask BrumGPT' +
       '</h3><p>' +
-      tr(
-        'Practice and on-device replies run locally. When OpenRouter is selected, your question and up to six previous exchanges go through the studio server to OpenRouter and a model provider. This can include code from earlier messages. Their data policies apply. ',
-        '练习和设备端回答都在本地运行。使用 OpenRouter 时，问题和最多六轮近期对话（包括代码）将通过工作室服务器发送给 OpenRouter 和模型提供商，并适用其数据政策。',
-      ) +
+      'Practice and on-device replies run locally. When OpenRouter is selected, your question and up to six previous exchanges go through the studio server to OpenRouter and a model provider. This can include code from earlier messages. Their data policies apply. ' +
       '<a href="https://openrouter.ai/privacy" target="_blank" rel="noopener noreferrer">' +
-      tr('Read OpenRouter’s policy', '阅读 OpenRouter 隐私政策') +
+      'Read OpenRouter’s policy' +
       '</a></p><p>' +
       t.share +
       '</p></div>' +
       '<div class="provider"><h3>' +
-      tr('Your connection', '你的连接') +
+      'Your connection' +
       '</h3><p>' +
-      tr(
-        'Connecting temporarily saves your draft in the tab. A session cookie keeps the OpenRouter key for up to a day. Disconnect to clear that cookie. You can also revoke the key on ',
-        '连接时，草稿临时保存在标签页中。Cookie 最多保留密钥一天。断开连接即可清除 Cookie，也可在这里撤销密钥 ',
-      ) +
+      'Connecting temporarily saves your draft in the tab. A session cookie keeps the OpenRouter key for up to a day. Disconnect to clear that cookie. You can also revoke the key on ' +
       keysLink +
       '.</p></div>',
   );
@@ -915,8 +844,7 @@ function menu() {
       actionButton('practice', t.practice, 'practice') +
       actionButton('history', t.search, 'history') +
       actionButton('connect', modelText(), 'layers') +
-      actionButton('profile', t.account, 'settings') +
-      actionButton('language', t.language, 'globe'),
+      actionButton('profile', t.account, 'settings'),
   );
 }
 async function copy(text) {
@@ -946,7 +874,7 @@ document.addEventListener('click', (event) => {
       'restart',
     ].includes(action)
   ) {
-    notice(tr('Stop the reply first or wait for it to finish.', '请先停止回答或等待回答完成。'));
+    notice('Stop the reply first or wait for it to finish.');
     return;
   }
   switch (action) {
@@ -1025,30 +953,6 @@ document.addEventListener('click', (event) => {
       storage.write('dark', dark ? 'yes' : 'no');
       updateHeader();
       break;
-    case 'language':
-      modal(
-        'language',
-        t.language,
-        ['en', 'zh-cn']
-          .map((code) =>
-            actionButton(
-              'translate',
-              content[code].languageName,
-              code === lang ? 'check' : 'globe',
-              'rw-navitem',
-              code,
-            ),
-          )
-          .join(''),
-      );
-      break;
-    case 'translate':
-      lang = value === 'zh-cn' ? value : 'en';
-      storage.write('lang', lang);
-      sheet.close();
-      clearError();
-      translate();
-      break;
     case 'profile':
       profile();
       break;
@@ -1115,7 +1019,7 @@ async function start() {
       sessionStorage.removeItem(resumeKey);
     } catch {}
   }
-  translate();
+  renderText();
   const [info, model] = await Promise.all([
     api('status', undefined, AbortSignal.timeout(7000))
       .then((r) => r.json())
@@ -1137,14 +1041,9 @@ async function start() {
     if (result === 'ok' && auth.connected) {
       choice = 'remote';
       storage.write('choice', choice);
-      notice(tr('Connected. You can send your question now.', '连接成功，可以发送问题了。'));
+      notice('Connected. You can send your question now.');
     } else {
-      showError(
-        tr(
-          'OpenRouter did not connect. Return to Connect AI to try again.',
-          'OpenRouter 未连接，请重新尝试。',
-        ),
-      );
+      showError('OpenRouter did not connect. Return to Connect AI to try again.');
     }
   } else if (!choice) {
     if (auth.connected) choice = 'remote';
@@ -1153,7 +1052,6 @@ async function start() {
   ready = true;
   updateHeader();
   view();
-  if (!info)
-    notice(tr('Your server is unavailable. Practice still works.', '服务器不可用，仍可进行编程练习。'));
+  if (!info) notice('Your server is unavailable. Practice still works.');
 }
 start();

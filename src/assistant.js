@@ -36,22 +36,14 @@ export function messagesFor(body) {
         "Be direct, kind and technically precise. Respect the user’s experience. Don't assume a skill level.",
         'Use short paragraphs. Use fenced code blocks labelled with the language. Preserve indentation.',
         'Never claim you ran code or read a file unless the user provided the results. Never ask for passwords or credentials.',
-        body.language === 'zh-cn'
-          ? 'Reply in Simplified Chinese.'
-          : 'Use British English unless asked for another language.',
+        'Use British English unless asked for another language.',
         modes[body.mode],
       ].join(' '),
     },
   ];
   let length = body.question.length;
   for (const item of body.history) {
-    if (
-      !item ||
-      typeof item.q !== 'string' ||
-      !item.q.trim() ||
-      typeof item.a !== 'string' ||
-      !item.a.trim()
-    )
+    if (!item || typeof item.q !== 'string' || !item.q.trim() || typeof item.a !== 'string' || !item.a.trim())
       return null;
     length += item.q.length + item.a.length;
     if (length > 30000) return null;

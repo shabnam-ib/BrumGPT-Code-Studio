@@ -39,7 +39,7 @@ Use **Enter** to send a single-line question in Ask. **Shift+Enter** inserts a l
 
 ## Data and privacy
 
-The browser stores up to 60 conversations, your preferences and your practice progress in local storage. The profile menu lets you change your greeting, language and model connection. Delete a chat from **History**. Clearing site data removes the local history and settings.
+The browser stores up to 60 conversations, your preferences and your practice progress in local storage. The profile menu lets you change your greeting and model connection. Delete a chat from **History**. Clearing site data removes the local history and settings.
 
 OpenRouter receives your question and up to six recent completed exchanges from the current chat, including code, through the studio server. A model provider processes those messages. Switching a chat from on-device AI to OpenRouter can therefore send earlier local exchanges. Review [OpenRouter’s privacy policy](https://openrouter.ai/privacy) and your provider settings before sending code. Remove keys and personal details first.
 

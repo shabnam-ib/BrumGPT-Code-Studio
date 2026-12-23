@@ -39,9 +39,7 @@ test('each exercise has one valid answer and completing it twice counts once', (
     assert.equal(checkAnswer(progress, challenges, i, task.correct), true);
     checkAnswer(progress, challenges, i, task.correct);
     assert.equal(progress.length, i + 1);
-    for (const language of Object.values(content)) {
-      assert.ok(language.puzzles[i].answer && language.puzzles[i].hint && language.topics[i]);
-    }
+    assert.ok(content.puzzles[i].answer && content.puzzles[i].hint && content.topics[i]);
   }
 });
 test('no device model is downloaded while checking availability', async () => {

@@ -1607,6 +1607,11 @@
   color: var(--sub);
   margin-top: 0.76rem;
 }
+/* Keep the hint's space on the home screen so the artwork stays the same size in every mode. */
+.rw-shell:not(.rw-active) .cs-help[hidden] {
+  display: block !important;
+  visibility: hidden;
+}
 .rw-shell .cs-over {
   color: var(--accent);
   font-weight: 700;

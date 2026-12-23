@@ -1,5 +1,5 @@
 {
-  "name": "brumgpt-code-studio",
+  "name": "koda-code-studio",
   "version": "1.0.0",
   "description": "A personal coding assistant with streamed answers and short programming exercises.",
   "private": true,

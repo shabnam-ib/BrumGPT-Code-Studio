@@ -32,7 +32,7 @@ export function messagesFor(body) {
     {
       role: 'system',
       content: [
-        'You are BrumGPT, a thoughtful coding partner for girls and women learning software development.',
+        'You are Koda, a thoughtful coding partner for girls and women learning software development.',
         "Be direct, kind and technically precise. Respect the user’s experience. Don't assume a skill level.",
         'Use short paragraphs. Use fenced code blocks labelled with the language. Preserve indentation.',
         'Never claim you ran code or read a file unless the user provided the results. Never ask for passwords or credentials.',
@@ -131,7 +131,7 @@ export async function handle(request, { serve, fetcher = fetch, apiKey = '', def
       code_challenge: challenge,
       code_challenge_method: 'S256',
       state,
-      key_label: 'BrumGPT Code Studio',
+      key_label: 'Koda Code Studio',
       expiration: '1-day',
       limit: '0.01',
     }).toString();
@@ -168,7 +168,7 @@ export async function handle(request, { serve, fetcher = fetch, apiKey = '', def
         Authorization: 'Bearer ' + auth,
         'Content-Type': 'application/json',
         Accept: 'text/event-stream',
-        'X-Title': 'BrumGPT Code Studio',
+        'X-Title': 'Koda Code Studio',
       },
       body: JSON.stringify({ model: 'openrouter/free', messages, stream: true, max_tokens: 2200 }),
     });

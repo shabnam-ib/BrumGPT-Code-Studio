@@ -48,7 +48,7 @@ export const content = {
   headline2: 'code today?',
   studio: 'Studio',
   library: 'Examples',
-  take: 'Ask BrumGPT',
+  take: 'Ask Koda',
   chat: 'Conversation',
   answerLog: 'Conversation',
   draft: 'Your next question',

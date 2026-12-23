@@ -1,6 +1,6 @@
 <img align="right" src="public/assets/companions.webp" width="320" alt="A coder in a pink hoodie working with her robot companion">
 
-# BrumGPT Code Studio
+# Koda Code Studio
 
 A personal AI coding assistant for girls who code. Bring a bug, a tricky concept or an idea for a first project. You can ask follow-up questions, copy code and return to past conversations.
 
@@ -20,7 +20,7 @@ Open [localhost:3000](http://localhost:3000). There are no third-party packages 
 
 ## Choose how to chat
 
-- **OpenRouter** — Choose **Connect AI → Connect OpenRouter**. Check the suggested one-day expiry and $0.01 key limit before approving. The studio requests `openrouter/free` for each reply. Availability and response speed vary. Return to the editor and press **Ask BrumGPT** when you are ready.
+- **OpenRouter** — Choose **Connect AI → Connect OpenRouter**. Check the suggested one-day expiry and $0.01 key limit before approving. The studio requests `openrouter/free` for each reply. Availability and response speed vary. Return to the editor and press **Ask Koda** when you are ready.
 - **On-device AI** — If the browser offers a compatible language model, choose it under **Connect AI**. The local model is set up for English. A first download can be several GB and requires your approval.
 - **Practice** — Try six short challenges across Python, JavaScript, SQL, Java and Haskell. These work without an AI account.
 

@@ -485,7 +485,7 @@ function connect() {
   if (!auth.connected) {
     remote =
       '<p>' +
-      'Connect your account to ask a free model. BrumGPT requests a one-day key with a $0.01 limit. Review the settings before you approve.' +
+      'Connect your account to ask a free model. Koda requests a one-day key with a $0.01 limit. Review the settings before you approve.' +
       '</p>' +
       actionButton('authorise', 'Connect OpenRouter', 'link', 'rw-primary');
   } else {
@@ -730,7 +730,7 @@ function privacy() {
       'Your last 60 chats, practice progress and preferences are saved in this browser. Anyone using this browser profile could read them. To remove a chat, use the bin in History. Clearing site data removes everything stored here.' +
       '</p></div>' +
       '<div class="provider"><h3>' +
-      'When you ask BrumGPT' +
+      'When you ask Koda' +
       '</h3><p>' +
       'Practice and on-device replies run locally. When OpenRouter is selected, your question and up to six previous exchanges go through the studio server to OpenRouter and a model provider. This can include code from earlier messages. Their data policies apply. ' +
       '<a href="https://openrouter.ai/privacy" target="_blank" rel="noopener noreferrer">' +

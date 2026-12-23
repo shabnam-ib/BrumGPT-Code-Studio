@@ -60,4 +60,4 @@ const app = createServer(async (req, res) => {
     res.end();
   }
 });
-app.listen(port, host, () => console.log('BrumGPT Code Studio is ready at http://localhost:' + port));
+app.listen(port, host, () => console.log('Koda Code Studio is ready at http://localhost:' + port));

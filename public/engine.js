@@ -49,7 +49,7 @@ export async function deviceChat(
     {
       role: 'system',
       content:
-        'You are BrumGPT, a supportive programming tutor. Use British English. Preserve indentation. Put code in triple backtick fences with a language label. Do not ask for secrets. Never claim to have run code. ' +
+        'You are Koda, a supportive programming tutor. Use British English. Preserve indentation. Put code in triple backtick fences with a language label. Do not ask for secrets. Never claim to have run code. ' +
         instruction,
     },
     ...history.flatMap(({ q, a }) => [

@@ -1,12 +1,79 @@
-<img align="right" src="public/assets/companions.webp" width="320" alt="A coder in a pink hoodie working with her robot companion">
+<div align="center">
+  <img src="public/assets/companions.webp" width="380" alt="A coder in a pink hoodie working with her robot companion">
 
-# Koda Code Studio
+  <h1>Koda Code Studio</h1>
+  <p><strong>Code with confidence. Learn at your own pace.</strong></p>
+  <p>An AI-powered coding companion designed for girls and women in technology.</p>
+  <p><a href="https://koda.bham.team/"><strong>Explore the university-hosted Koda project</strong></a> · <a href="#run-locally">Run this repository locally</a></p>
 
-A personal AI coding assistant for girls who code. Bring a bug, a tricky concept or an idea for a first project. You can ask follow-up questions, copy code and return to past conversations.
+  <img src="https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Node.js-22%2B-339933?logo=node.js&logoColor=white" alt="Node.js 22+">
+  <img src="https://img.shields.io/badge/AI-OpenRouter-DB91B7" alt="OpenRouter AI">
+  <img src="https://img.shields.io/badge/Practice-Offline-E8A0BF" alt="Offline practice">
+</div>
 
-**Try it** · Choose **Debug a Python loop** to investigate an `IndexError`. Or open **Practice** to predict what a short snippet prints before revealing the answer.
+## About the project
 
-<br clear="right">
+Koda is a coding studio that combines conversational AI with hands-on programming practice. Its goal is to make learning to code feel more approachable, particularly for girls and women building confidence in computer science.
+
+Rather than simply returning a solution, Koda provides dedicated ways to investigate bugs, understand unfamiliar concepts and turn project ideas into manageable first steps.
+
+I developed Koda as part of my broader university AI project work at the University of Birmingham. This public repository contains the standalone JavaScript/Node.js edition of the studio. The university-hosted application linked above may differ in features and implementation; the technical documentation below describes this repository.
+
+## Key features
+
+| Feature | What it does |
+| --- | --- |
+| AI coding companion | Streamed responses with conversational follow-up questions and copyable code |
+| Four learning modes | Ask questions, debug errors, explain concepts and build small projects |
+| Programming practice | Six short exercises across Python, JavaScript, SQL, Java and Haskell, available without an AI account |
+| Learning progress | Stores practice progress and preferences in the browser |
+| Conversation history | Revisit and delete previous conversations; up to 60 chats are stored locally |
+| Flexible AI connections | OpenRouter integration and optional on-device AI in compatible browsers |
+| Responsive interaction | Cancel an active response and retain partial output and the original question |
+
+## How it works
+
+```mermaid
+flowchart TD
+    U[User] --> UI[Browser coding studio]
+    UI --> P[Practice exercises]
+    UI --> L[Local storage]
+    UI --> D[Optional on-device AI]
+    UI --> S[Node.js HTTP server]
+    S --> A[Prompt validation and streaming]
+    A --> O[OpenRouter model provider]
+    O --> A
+    A --> UI
+```
+
+## Technology stack
+
+| Layer | Technologies |
+| --- | --- |
+| Frontend | HTML, CSS, JavaScript ES modules |
+| Backend | Node.js 22+, native HTTP server |
+| AI integration | OpenRouter, streamed responses, optional browser language model |
+| Authentication | OpenRouter PKCE authorisation, HttpOnly credential cookie |
+| Persistence | Browser local storage |
+| Testing | Node.js built-in test runner and local fixtures |
+| Development | Git and GitHub |
+
+The standalone edition uses native Node.js and browser APIs without third-party npm dependencies.
+
+## Try a learning workflow
+
+1. Open the studio and select **Debug a Python loop** to investigate an `IndexError`.
+2. Connect an AI provider to ask a follow-up question, or choose **Practice** to learn without connecting an account.
+3. Predict the output of a short code snippet, reveal the explanation and review your practice progress.
+
+## Engineering highlights
+
+- Designed a browser-based interface with separate learning modes and conversation management.
+- Integrated AI response streaming, cancellation and bounded conversational context.
+- Implemented a local practice experience that remains usable without an external AI service.
+- Included privacy-aware credential handling and documented how conversation data is processed.
+- Added automated tests covering AI request handling, streaming, formatting and practice behaviour.
 
 ## Run locally
 
@@ -63,3 +130,9 @@ The Node test suite uses local fixtures for streaming, connection handling, canc
 - `public/engine.js` reads the response stream and manages the optional device model.
 - `public/lessons.js` contains the exercises, starter prompts and interface translations.
 - `public/assets/` contains the companion illustration, robot icon and DM Sans fonts. The font licence is in [OFL.txt](public/assets/OFL.txt).
+
+## Author
+
+**Shabnam Ibrahimli** — Artificial Intelligence and Computer Science student, University of Birmingham.
+
+[GitHub profile](https://github.com/shabnam-ib) · [Koda university project](https://koda.bham.team/)
